@@ -5,12 +5,12 @@
   "redirects": [
     {
       "source": "/apk",
-      "destination": "https://github.com/vibecoder-sagar/versestreamapp/raw/main/downloads/VerseStream%20Apk/VerseStream.apk",
+      "destination": "https://github.com/vibecoder-sagar/versestreamapp/releases/latest/download/VerseStream.apk",
       "permanent": false
     },
     {
       "source": "/tv",
-      "destination": "https://github.com/vibecoder-sagar/versestreamapp/raw/main/downloads/VerseStream%20Apk/VerseStream.apk",
+      "destination": "https://github.com/vibecoder-sagar/versestreamapp/releases/latest/download/VerseStream.apk",
       "permanent": false
     }
   ],

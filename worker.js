@@ -1,7 +1,7 @@
 const GITHUB_RAW_BASE =
   'https://github.com/vibecoder-sagar/versestreamapp/raw/main';
 const GITHUB_LATEST_APK =
-  'https://github.com/vibecoder-sagar/versestreamapp/raw/main/downloads/VerseStream%20Apk/VerseStream.apk';
+  'https://github.com/vibecoder-sagar/versestreamapp/releases/latest/download/VerseStream.apk';
 
 export default {
   async fetch(request, env, ctx) {
@@ -12,7 +12,7 @@ export default {
     if (cleanPath === '/apk' || cleanPath === '/tv') {
       if (ctx && typeof ctx.waitUntil === 'function') {
         ctx.waitUntil(
-          fetch('https://countapi.mileshilliard.com/api/v1/hit/versestream_v1_universal').catch(() => {})
+          fetch('https://countapi.mileshilliard.com/api/v1/hit/versestream_v1_universal').catch(() => { })
         );
       }
       return new Response(null, {

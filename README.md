@@ -24,7 +24,7 @@ Download the latest stable **VerseStream v2.0** (`versionCode: 92`) single Unive
 
 | Package | Target Devices | APK Size | Website Download | GitHub Release Download |
 | :--- | :--- | :--- | :--- | :--- |
-| 🌟 **Universal APK** (`VerseStream.apk`) | All Android Phones (ARM64 + ARM32), TVs & Emulators (`x86_64` + `x86`) | **91.4 MB** | [⬇️ Website](https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=92) | [⬇️ GitHub](https://github.com/vibecoder-sagar/versestreamapp/raw/main/downloads/VerseStream%20Apk/VerseStream.apk) |
+| 🌟 **Universal APK** (`VerseStream.apk`) | All Android Phones (ARM64 + ARM32), TVs & Emulators (`x86_64` + `x86`) | **91.4 MB** | [⬇️ Website](https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=92) | [⬇️ GitHub](https://github.com/vibecoder-sagar/versestreamapp/releases/download/v2.0/VerseStream.apk) |
 
 > 📺 **Android TV / Fire TV Stick Instant Download (via Downloader by AFTVnews):**  
 > Open **Downloader by AFTVnews** on your TV, enter Short Code **`8232505`** (or **`versestreamapp.com/apk`** / `http://aftv.news/8232505`), and press **Go** — it automatically downloads the latest version of `VerseStream.apk` directly!

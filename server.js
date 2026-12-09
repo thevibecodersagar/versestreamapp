@@ -69,7 +69,7 @@ const server = http.createServer((req, res) => {
 
   if (cleanPathname === '/apk' || cleanPathname === '/tv') {
     res.writeHead(302, {
-      Location: 'https://github.com/vibecoder-sagar/versestreamapp/raw/main/downloads/VerseStream%20Apk/VerseStream.apk',
+      Location: 'https://github.com/vibecoder-sagar/versestreamapp/releases/latest/download/VerseStream.apk',
       'Cache-Control': 'no-store, no-cache, must-revalidate',
     });
     res.end();
