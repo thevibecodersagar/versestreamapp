@@ -1,0 +1,41 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/sep-1649.json",
+  "name": "versestream-web-mcp",
+  "version": "2.0.0",
+  "description": "VerseStream WebMCP & AI Agent discovery server providing APK download metadata, TV Downloader codes, server directory, subscription plans, and platform install guides.",
+  "homepage": "https://versestreamapp.com/",
+  "endpoint": "https://versestreamapp.com/mcp",
+  "transport": {
+    "type": "webmcp",
+    "inBrowser": true
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_versestream_download_info",
+      "description": "Get the latest VerseStream APK version, direct download URL, AFTVnews TV Downloader short code (8232505), file size, and live verified download count."
+    },
+    {
+      "name": "get_versestream_plans",
+      "description": "Get VerseStream Free (₹0/month) and Ad-Free Pro (₹99/month) plan details and activation instructions."
+    },
+    {
+      "name": "get_versestream_servers",
+      "description": "List all 20+ supported streaming servers and MultiMedia Hub categories (MoviesHunt, Netflix, Prime Video, Hotstar, Disney+, AnimeVilla, LiveTV, SmartTube, Music, Games)."
+    },
+    {
+      "name": "get_versestream_install_guide",
+      "description": "Switch to or retrieve step-by-step installation instructions for Phone, TV/Firestick, or Windows/Mac."
+    }
+  ],
+  "documentation": "https://versestreamapp.com/llms.txt",
+  "contact": "dmca@versestreamapp.com"
+}

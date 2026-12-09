@@ -29,6 +29,7 @@ const MIME_TYPES = {
   '.apk': 'application/vnd.android.package-archive',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
 };
 
 function resolveFilePath(urlPath) {
@@ -166,7 +167,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const filePath = resolveFilePath(req.url || '/');
+  const accept = String(req.headers.accept || '').toLowerCase();
+  const isHomepage = cleanPathname === '/' || cleanPathname === '/index.html';
+  const reqTarget = isHomepage && accept.includes('text/markdown') ? '/index.md' : (req.url || '/');
+  let filePath = resolveFilePath(reqTarget);
+  if (!filePath && !path.extname(cleanPathname)) {
+    filePath = resolveFilePath(cleanPathname + '.html');
+  }
   if (filePath === 'FORBIDDEN') {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Access Denied');
@@ -198,6 +205,11 @@ const server = http.createServer((req, res) => {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
     };
+
+    if (isHomepage) {
+      headers['Link'] = '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
+      headers['Vary'] = 'Accept';
+    }
 
     if (isApk) {
       headers['Content-Disposition'] = 'attachment';

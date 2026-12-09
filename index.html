@@ -12,6 +12,8 @@
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="canonical" href="https://versestreamapp.com/">
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version of VerseStream">
+<link rel="llms-txt" href="/llms.txt" title="LLMs summary">
 <meta name="theme-color" content="#07060b">
 
 <!-- Open Graph / Twitter -->
@@ -34,10 +36,34 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": "https://versestreamapp.com/#organization",
+      "name": "VerseStream",
+      "alternateName": ["Verse Stream", "VerseStreamApp", "Vrsestrim", "Versestrim"],
+      "url": "https://versestreamapp.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://versestreamapp.com/assets/logo.png"
+      },
+      "email": "dmca@versestreamapp.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "dmca@versestreamapp.com",
+        "url": "https://versestreamapp.com/contact"
+      },
+      "sameAs": [
+        "https://github.com/vibecoder-sagar/versestreamapp",
+        "https://t.me/viewverseofficial",
+        "https://waveflix.online"
+      ]
+    },
+    {
       "@type": "WebSite",
       "name": "VerseStream",
       "alternateName": ["Verse Stream", "VerseStreamApp", "Vrsestrim", "Versestrim", "Versestream APK"],
-      "url": "https://versestreamapp.com/"
+      "url": "https://versestreamapp.com/",
+      "publisher": { "@id": "https://versestreamapp.com/#organization" }
     },
     {
       "@type": "SoftwareApplication",
@@ -831,9 +857,9 @@ footer a:hover{color:var(--tx)}
       <p style="margin-top:12px;max-width:280px">Watch anything, anytime. Client-side multi-media streaming engine.</p>
     </div>
     <div style="display:flex;gap:56px;flex-wrap:wrap">
-      <div><h5>Product</h5><ul><li><a href="#tour">App Tour</a></li><li><a href="#features">Features &amp; Servers</a></li><li><a href="#plans">Plans</a></li><li><a href="#install">Install</a></li></ul></div>
-      <div><h5>Compliance</h5><ul><li><a href="#dmca">DMCA Rules</a></li><li><a href="#privacy">Privacy</a></li><li><a href="mailto:dmca@versestreamapp.com">dmca@versestreamapp.com</a></li></ul></div>
-      <div><h5>Community</h5><ul><li><a href="https://t.me/viewverseofficial" target="_blank" rel="noopener noreferrer">Telegram Hub</a></li><li><a href="https://waveflix.online" target="_blank" rel="noopener noreferrer">Web Stream Hub</a></li></ul></div>
+      <div><h5>Product</h5><ul><li><a href="#tour">App Tour</a></li><li><a href="#features">Features &amp; Servers</a></li><li><a href="#plans">Plans</a></li><li><a href="#install">Install</a></li><li><a href="/about">About</a></li></ul></div>
+      <div><h5>Legal &amp; Support</h5><ul><li><a href="/contact">Contact</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-of-use">Terms of Use</a></li><li><a href="#dmca">DMCA Rules</a></li><li><a href="mailto:dmca@versestreamapp.com">dmca@versestreamapp.com</a></li></ul></div>
+      <div><h5>Community</h5><ul><li><a href="https://t.me/viewverseofficial" target="_blank" rel="noopener noreferrer">Telegram Hub</a></li><li><a href="https://waveflix.online" target="_blank" rel="noopener noreferrer">Web Stream Hub</a></li><li><a href="https://github.com/vibecoder-sagar/versestreamapp" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
     </div>
   </div>
   <p class="disc">DMCA Notice: VerseStream is purely an open-source client-side media player/stream engine; we do not host, store, or upload any media files. All external streams are provided by independent third-party sources, and metadata is sourced from TMDB. All trademarks belong to their respective owners.</p>
@@ -1102,6 +1128,79 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.visibilityState === 'visible') fetchLiveDownloadCounts(false);
   }, 30000);
 });
+
+// WebMCP Tool Registration for In-Browser AI Agents
+(function registerVerseStreamWebMcpTools() {
+  if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
+    return;
+  }
+  const tools = [
+    {
+      name: 'get_versestream_download_info',
+      description: 'Get the latest VerseStream v2.0 APK download URL, AFTVnews TV Downloader short code (8232505), file size, and live download count.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      execute: async () => ({
+        appName: 'VerseStream',
+        version: '2.0',
+        versionCode: 92,
+        fileSize: '91.43 MB',
+        apkUrl: 'https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk',
+        tvShortRedirect: 'https://versestreamapp.com/apk',
+        aftvDownloaderCode: '8232505',
+        webPlayerUrl: 'https://waveflix.online/',
+        liveDownloads: Number((document.getElementById('hero-total-downloads')?.textContent || '0').replace(/,/g, '')) || 0
+      })
+    },
+    {
+      name: 'get_versestream_plans',
+      description: 'Get VerseStream Free (₹0/month) and Ad-Free Pro (₹99/month) plan details.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      execute: async () => ({
+        plans: [
+          { name: 'Free Plan', priceInr: 0, billing: 'month', ads: true, features: ['All 20+ servers', 'Live TV, Music, SmartTube & Games', 'Android, Android TV, Fire TV & Web'] },
+          { name: 'Ad-Free Pro', priceInr: 99, billing: 'month', ads: false, features: ['100% Zero Ads', 'Priority 4K 2160p & Dual Audio', 'Instant Multi-Server Switch & Offline Downloads'], activateVia: 'https://t.me/viewverseofficial' }
+        ]
+      })
+    },
+    {
+      name: 'get_versestream_servers',
+      description: 'List all 20+ supported streaming servers and MultiMedia Hub categories.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      execute: async () => ({
+        moviesAndSeries: ['MoviesHunt', 'Netflix', 'Prime Video', 'Hotstar', 'Disney+', 'MovieBox Native', 'PiratexPlay', 'Movies4u'],
+        animeAndDramas: ['AnimeVilla', 'AniVortex', 'WatchAnimeWorld', 'HindiDrama', 'ToonPlay'],
+        multiMediaHub: ['LiveTV', 'SmartTube', 'Music', 'Dramas', 'Games']
+      })
+    },
+    {
+      name: 'get_versestream_install_guide',
+      description: 'Switch to and return the 2-minute installation steps for phone, tv, or pc.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          platform: { type: 'string', enum: ['phone', 'tv', 'pc'], description: 'Target device platform' }
+        },
+        required: ['platform']
+      },
+      execute: async ({ platform }) => {
+        const target = ['phone', 'tv', 'pc'].includes(platform) ? platform : 'phone';
+        const btn = document.querySelector(`.tabs button[data-t="${target}"]`);
+        if (btn) btn.click();
+        const steps = {
+          phone: ['Download VerseStream.apk', 'Allow Install unknown apps once', 'Tap Install & Open', 'Pick any server and stream'],
+          tv: ['Install Downloader by AFTVnews', 'Enter Short Code 8232505 or versestreamapp.com/apk', 'Allow unknown apps & Install', 'Launch VerseStream on TV'],
+          pc: ['Open waveflix.online or install BlueStacks', 'Download VerseStream.apk', 'Open APK in BlueStacks/WSA', 'Watch fullscreen in 4K']
+        };
+        return { platform: target, steps: steps[target] };
+      }
+    }
+  ];
+  tools.forEach((tool) => {
+    try {
+      navigator.modelContext.registerTool(tool);
+    } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>

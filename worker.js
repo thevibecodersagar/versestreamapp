@@ -29,10 +29,26 @@ export default {
       return Response.redirect(`${GITHUB_RAW_BASE}${url.pathname}`, 302);
     }
 
-    // Serve all static assets (HTML, CSS, JS, images, update.json, sitemap.xml)
+    const linkHeader =
+      '</llms.txt>; rel="llms-txt", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"';
+    const isHomepage = cleanPath === '' || cleanPath === '/' || cleanPath === '/index.html';
+    const accept = (request.headers.get('Accept') || '').toLowerCase();
+
+    // Serve Markdown representation when an agent asks for Accept: text/markdown on homepage
+    if (isHomepage && accept.includes('text/markdown')) {
+      const mdUrl = new URL('/index.md', request.url);
+      const mdResp = await env.ASSETS.fetch(new Request(mdUrl, request));
+      const mdHeaders = new Headers(mdResp.headers);
+      mdHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+      mdHeaders.set('Vary', 'Accept');
+      mdHeaders.set('Link', linkHeader);
+      return new Response(mdResp.body, { status: mdResp.status, headers: mdHeaders });
+    }
+
+    // Serve all static assets (HTML, CSS, JS, images, update.json, sitemap.xml, llms.txt, .well-known)
     const response = await env.ASSETS.fetch(request);
 
-    // Clean URL fallback (/terms-of-use -> /terms-of-use.html)
+    // Clean URL fallback (/terms-of-use -> /terms-of-use.html, /about -> /about.html, /contact -> /contact.html)
     if (response.status === 404 && !url.pathname.includes('.')) {
       const cleanUrl = new URL(request.url);
       cleanUrl.pathname = `${url.pathname.replace(/\/$/, '')}.html`;
@@ -40,6 +56,22 @@ export default {
       if (cleanResp.status !== 404) {
         return cleanResp;
       }
+    }
+
+    // Attach RFC 8288 Link header & Vary: Accept on homepage HTML responses
+    if (isHomepage && response.status === 200) {
+      const newHeaders = new Headers(response.headers);
+      newHeaders.set('Link', linkHeader);
+      newHeaders.set('Vary', 'Accept');
+      return new Response(response.body, { status: response.status, headers: newHeaders });
+    }
+
+    // Ensure proper Content-Type & CORS on SEP-1649 MCP Server Card
+    if (cleanPath === '/.well-known/mcp/server-card.json' && response.status === 200) {
+      const jsonHeaders = new Headers(response.headers);
+      jsonHeaders.set('Content-Type', 'application/json; charset=utf-8');
+      jsonHeaders.set('Access-Control-Allow-Origin', '*');
+      return new Response(response.body, { status: response.status, headers: jsonHeaders });
     }
 
     return response;

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About VerseStream — Client-Side Multi-Media Player</title>
+  <meta name="description" content="Learn about VerseStream, our client-side non-hosting media player architecture, 20+ server integrations, and cross-platform support." />
+  <link rel="canonical" href="https://versestreamapp.com/about" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root{--bg:#07060b;--card:#13111a;--line:#ffffff18;--tx:#f4f2fa;--mut:#a8a2b3;--v1:#FF8A00;--v2:#FF6B35;--v3:#FF385C;--grad:linear-gradient(135deg,var(--v1),var(--v2) 52%,var(--v3))}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--tx);font:16px/1.7 Inter,system-ui,-apple-system,sans-serif;padding:40px 20px}
+    .wrap{max-width:860px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:36px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+    .brand img{width:36px;height:36px;border-radius:10px}
+    nav a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:14px}
+    nav a:hover{color:#fff}
+    h1{font-size:clamp(30px,5vw,44px);margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h2{font-size:22px;margin:28px 0 10px;color:#fff}
+    p,li{color:var(--mut);margin-bottom:12px}
+    ul{padding-left:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:24px}
+    .btn{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none}
+    footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+    footer a{color:var(--v1);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/"><img src="assets/logo.png" alt="VerseStream">VerseStream</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="/terms-of-use">Terms</a>
+      </nav>
+    </header>
+
+    <h1>About VerseStream</h1>
+    <p>VerseStream is an open-source, client-side multi-media player and indexing engine built for Android smartphones, Android TV, Google TV, Amazon Fire TV Stick, and modern web browsers.</p>
+
+    <div class="card">
+      <h2>Our Architecture</h2>
+      <p>Just like classic media players such as VLC or Kodi, VerseStream runs locally on your device. We do not host, upload, encode, or store any video or audio files on VerseStream infrastructure. All metadata is retrieved dynamically from public TMDB APIs, and streams are resolved from independent external sources chosen by the user.</p>
+      <h2>What VerseStream Offers</h2>
+      <ul>
+        <li><strong>20+ Server Integrations:</strong> MoviesHunt, Netflix, Prime Video, Hotstar, Disney+, MovieBox Native, AnimeVilla, AniVortex, HindiDrama, and more.</li>
+        <li><strong>MultiMedia Hub:</strong> Live TV channels, SmartTube, Music Top Charts, Dramas, and Mini Games inside one unified app.</li>
+        <li><strong>Flexible Plans:</strong> Free forever (`₹0/month`) with light ads, or Ad-Free Pro (`₹99/month`) for zero-ad 4K streaming.</li>
+      </ul>
+      <a class="btn" href="/">Back to VerseStream Home</a>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 VerseStream &bull; versestreamapp.com</span>
+      <span><a href="/contact">Contact</a> &bull; <a href="/privacy-policy">Privacy Policy</a> &bull; <a href="/terms-of-use">Terms of Use</a></span>
+    </footer>
+  </div>
+</body>
+</html>
