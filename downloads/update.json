@@ -1,0 +1,10 @@
+{
+  "versionCode": 92,
+  "versionName": "2.0",
+  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=92",
+  "updateUrls": {
+    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=92"
+  },
+  "changelog": "VerseStream v2.0 (Build 92) — Boxed Quality Sources, Smart Ad Timing & 30m OTT Mid-Roll:\n• Sources neatly separated into boxed cards & quality sections (4K Ultra HD, 1080p Full HD, 720p HD, SD) with DS4K tag fix\n• Per-video 1080p Rewarded unlock, 4.5m startup grace + 12.5m card cooldown, & zero double-ad prompts\n• Preloaded 30-min inline OTT mid-roll ad break with Skip Ad + 15s auto-resume (100% Zero Ads for ₹99/mo Pro)",
+  "forceUpdate": true
+}
