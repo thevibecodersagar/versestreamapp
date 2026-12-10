@@ -58,11 +58,14 @@ export default {
       }
     }
 
-    // Attach RFC 8288 Link header & Vary: Accept on homepage HTML responses
+    // Attach RFC 8288 Link header, Vary: Accept & security headers on homepage HTML responses
     if (isHomepage && response.status === 200) {
       const newHeaders = new Headers(response.headers);
       newHeaders.set('Link', linkHeader);
       newHeaders.set('Vary', 'Accept');
+      newHeaders.set('X-Content-Type-Options', 'nosniff');
+      newHeaders.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+      newHeaders.set('X-Frame-Options', 'SAMEORIGIN');
       return new Response(response.body, { status: response.status, headers: newHeaders });
     }
 
