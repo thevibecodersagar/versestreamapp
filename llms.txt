@@ -24,3 +24,4 @@ VerseStream (`versestreamapp.com`) lets users stream Movies, Web Series, Anime, 
 - [Contact & Support](https://versestreamapp.com/contact): Telegram community (@viewverseofficial) and DMCA/legal email (dmca@versestreamapp.com).
 - [Privacy Policy](https://versestreamapp.com/privacy-policy): Client-side privacy commitments.
 - [Terms of Use](https://versestreamapp.com/terms-of-use): Acceptable use and 17 U.S.C. § 512 DMCA Safe Harbor rules.
+

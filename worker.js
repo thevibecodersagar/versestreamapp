@@ -1,7 +1,7 @@
 const GITHUB_RAW_BASE =
-  'https://github.com/vibecoder-sagar/versestreamapp/raw/main';
+  'https://github.com/thevibecodersagar/versestreamapp/raw/main';
 const GITHUB_LATEST_APK =
-  'https://github.com/vibecoder-sagar/versestreamapp/releases/latest/download/VerseStream.apk';
+  'https://github.com/thevibecodersagar/versestreamapp/releases/latest/download/VerseStream.apk';
 
 export default {
   async fetch(request, env, ctx) {

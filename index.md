@@ -34,3 +34,4 @@ Client-side multi-media streaming player for **Android, Android TV, Google TV, F
 VerseStream is strictly a client-side media player and indexing interface. It does not host, upload, store, or distribute any media files. All external streams come from independent third-party sources, and metadata is retrieved from TMDB. Valid DMCA notices sent to `dmca@versestreamapp.com` are processed within 24–48 hours.
 
 - [About](https://versestreamapp.com/about) | [Contact](https://versestreamapp.com/contact) | [Privacy Policy](https://versestreamapp.com/privacy-policy) | [Terms of Use](https://versestreamapp.com/terms-of-use)
+
