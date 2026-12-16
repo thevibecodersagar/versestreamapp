@@ -1,6 +1,159 @@
 const http = require('http');
+const https = require('https');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+
+const FIREBASE_PROJECT_ID = 'versestream-1226d';
+
+function base64UrlEncode(buf) {
+  return Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function httpsRequestJson(urlStr, method, headers, bodyStr) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlStr);
+    const req = https.request(
+      {
+        hostname: u.hostname,
+        path: u.pathname + u.search,
+        method,
+        headers,
+      },
+      (resp) => {
+        let data = '';
+        resp.on('data', (c) => (data += c));
+        resp.on('end', () => {
+          try {
+            resolve({ status: resp.statusCode || 500, json: JSON.parse(data || '{}'), raw: data });
+          } catch {
+            resolve({ status: resp.statusCode || 500, json: {}, raw: data });
+          }
+        });
+      }
+    );
+    req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function getFirestoreAccessToken(clientEmail, privateKeyPem) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64UrlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64UrlEncode(
+    JSON.stringify({
+      iss: clientEmail,
+      scope: 'https://www.googleapis.com/auth/datastore',
+      aud: 'https://oauth2.googleapis.com/token',
+      iat: now,
+      exp: now + 3600,
+    })
+  );
+  const signingInput = `${header}.${claim}`;
+  const sign = crypto.createSign('RSA-SHA256');
+  sign.update(signingInput);
+  sign.end();
+  const sig = sign.sign(privateKeyPem.replace(/\\n/g, '\n'));
+  const jwt = `${signingInput}.${base64UrlEncode(sig)}`;
+  const formBody = `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${encodeURIComponent(jwt)}`;
+  const tokenResp = await httpsRequestJson(
+    'https://oauth2.googleapis.com/token',
+    'POST',
+    { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(formBody) },
+    formBody
+  );
+  if (tokenResp.status < 200 || tokenResp.status >= 300 || !tokenResp.json.access_token) {
+    throw new Error(`OAuth token failed: ${tokenResp.raw}`);
+  }
+  return tokenResp.json.access_token;
+}
+
+function parseUpiSms(rawMsg) {
+  const text = String(rawMsg || '').trim();
+  if (!text) return null;
+  if (/\botp\b/i.test(text) || /\bdebited\b/i.test(text)) return null;
+  if (!/\b(credited|received|deposited|cr\b)/i.test(text)) return null;
+  const amtMatch = text.match(/(?:rs\.?|inr|₹)\s*([0-9]+(?:\.[0-9]{1,2})?)/i);
+  const amount = amtMatch ? parseFloat(amtMatch[1]) : 0;
+  if (!amount || amount < 99) return null;
+  const utrMatch = text.match(/\b(\d{12})\b/);
+  if (!utrMatch) return null;
+  return { utr: utrMatch[1], amount: Math.floor(amount) };
+}
+
+async function handleUpiWebhook(req, res, reqUrl) {
+  const parsedUrl = new URL(reqUrl, 'https://versestreamapp.com');
+  const expectedKey = process.env.UPI_WEBHOOK_SECRET || '';
+  const providedKey = parsedUrl.searchParams.get('key') || req.headers['x-webhook-secret'] || '';
+  if (!expectedKey || providedKey !== expectedKey) {
+    res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    return;
+  }
+
+  let msg = parsedUrl.searchParams.get('msg') || '';
+  if (!msg && req.method === 'POST') {
+    msg = await new Promise((resolve) => {
+      let raw = '';
+      req.on('data', (c) => {
+        raw += c;
+        if (raw.length > 16384) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const j = JSON.parse(raw);
+          resolve(j.msg || j.message || j.text || j.body || raw);
+        } catch {
+          const p = new URLSearchParams(raw);
+          resolve(p.get('msg') || p.get('message') || p.get('text') || raw);
+        }
+      });
+    });
+  }
+
+  const parsed = parseUpiSms(msg);
+  if (!parsed) {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: true, ignored: true, reason: 'Not a >=99 credit SMS with 12-digit UTR' }));
+    return;
+  }
+
+  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL || '';
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY || '';
+  if (!clientEmail || !privateKey) {
+    res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: 'Missing FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY env vars' }));
+    return;
+  }
+
+  try {
+    const accessToken = await getFirestoreAccessToken(clientEmail, privateKey);
+    const fsUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/verified_utrs?documentId=${parsed.utr}`;
+    const payload = JSON.stringify({
+      fields: {
+        amount: { integerValue: String(parsed.amount) },
+        used: { booleanValue: false },
+        createdAt: { integerValue: String(Date.now()) },
+      },
+    });
+    const fsResp = await httpsRequestJson(
+      fsUrl,
+      'POST',
+      {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload),
+      },
+      payload
+    );
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: fsResp.status < 300 || fsResp.status === 409, utr: parsed.utr, amount: parsed.amount, status: fsResp.status }));
+  } catch (err) {
+    res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ ok: false, error: err.message }));
+  }
+}
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
@@ -74,6 +227,11 @@ const server = http.createServer((req, res) => {
       'Cache-Control': 'no-store, no-cache, must-revalidate',
     });
     res.end();
+    return;
+  }
+
+  if (cleanPathname === '/api/upi-webhook') {
+    handleUpiWebhook(req, res, reqUrl);
     return;
   }
 
