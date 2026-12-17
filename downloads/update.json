@@ -1,10 +1,10 @@
 {
-  "versionCode": 100,
-  "versionName": "3.0",
-  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=100",
+  "versionCode": 101,
+  "versionName": "3.1",
+  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=101",
   "updateUrls": {
-    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=100"
+    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=101"
   },
-  "changelog": "VerseStream v3.0 — Faster Streaming, Live Pro Sync & Festive Experience:\n• Instant real-time Pro Pass activation via Gmail, Redeem Code, or ₹99 UPI UTR\n• Automatic live updates for new repositories, faster servers, and festive themes\n• Smoother 4K/1080p playback, organized quality sources, and 100% Zero Ads for Pro users\n• Improved app stability, faster startup, and cleaner navigation",
-  "forceUpdate": true
+  "changelog": "VerseStream v3.1 — Instant Live App Themes & Real-Time Sync:\n• Full-app live festival themes across Home, Bottom Nav Bar, Search, Details, Settings & Player\n• Background instant sync for provider order, new repos, and festive offers without reinstalling\n• Instant real-time Pro Pass activation via Gmail, Redeem Code, or ₹99 UPI UTR",
+  "forceUpdate": false
 }
