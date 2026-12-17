@@ -18,19 +18,19 @@
 
 ---
 
-## 📲 APK Download (v2.5 — Build 97)
+## 📲 APK Download (v2.5 — Build 98)
 
-Download the latest stable **VerseStream v2.5** (`versionCode: 97`) single Universal APK compatible with **all** Android 6–16 Phones (64-bit & 32-bit), Android TV, Fire TV, and PC Emulators:
+Download the latest stable **VerseStream v2.5** (`versionCode: 98`) single Universal APK compatible with **all** Android 6–16 Phones (64-bit & 32-bit), Android TV, Fire TV, and PC Emulators:
 
 | Package | Target Devices | APK Size | Website Download | GitHub Release Download |
 | :--- | :--- | :--- | :--- | :--- |
-| 🌟 **Universal APK** (`VerseStream.apk`) | All Android Phones (ARM64 + ARM32), TVs & Emulators (`x86_64` + `x86`) | **91.5 MB** | [⬇️ Website](https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=97) | [⬇️ GitHub](https://github.com/thevibecodersagar/versestreamapp/releases/latest/download/VerseStream.apk) |
+| 🌟 **Universal APK** (`VerseStream.apk`) | All Android Phones (ARM64 + ARM32), TVs & Emulators (`x86_64` + `x86`) | **91.5 MB** | [⬇️ Website](https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=98) | [⬇️ GitHub](https://github.com/thevibecodersagar/versestreamapp/releases/latest/download/VerseStream.apk) |
 
 > 📺 **Android TV / Fire TV Stick Instant Download (via Downloader by AFTVnews):**  
 > Open **Downloader by AFTVnews** on your TV, enter Short Code **`8232505`** (or **`versestreamapp.com/apk`** / `http://aftv.news/8232505`), and press **Go** — it automatically downloads the latest version of `VerseStream.apk` directly!
 
-### 🆕 What's New in v2.5 (Build 97)
-- 💳 **Instant UPI QR & UTR Auto-Verify Pro Pass:** Scan UPI QR or tap Pay ₹99 UPI directly, verify 12-digit UTR automatically, or redeem a Pro Pass code (`versionCode: 97`, `versionName: "2.5"`).
+### 🆕 What's New in v2.5 (Build 98)
+- 💳 **Instant UPI QR & UTR Auto-Verify Pro Pass:** Scan UPI QR or tap Pay ₹99 UPI directly, verify 12-digit UTR automatically, or redeem a Pro Pass code (`versionCode: 98`, `versionName: "2.5"`).
 - 🎯 **Boxed Quality Sections in Sources:** Player Sources are cleanly separated into spaced cards under `4K Ultra HD`, `1080p Full HD`, `720p HD`, and `SD / Other Qualities`, with `DS4K` filename false-positives fixed.
 - 🎬 **Per-Video 720p Free + 1080p Rewarded Unlock:** Free users get a clean choice popup (`Watch in 720p HD` with quick skip ad, `Unlock 1080p Full HD` by watching 1 full ad for that video/episode, or `Go Premium ₹99/mo` for 4K + Zero Ads).
 - 🛡️ **Zero-Irritation Smart Cooldowns & OTT Mid-Roll:** 4.5-minute startup grace + 12.5-minute cooldown on card clicks, non-intrusive Mobile bottom banners, and preloaded 30-min inline OTT mid-roll break (`100% Zero Ads` for Premium users).
