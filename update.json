@@ -1,10 +1,10 @@
 {
-  "versionCode": 102,
-  "versionName": "3.2",
-  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=102",
+  "versionCode": 103,
+  "versionName": "3.3",
+  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=103",
   "updateUrls": {
-    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=102"
+    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=103"
   },
-  "changelog": "VerseStream v3.2 — Live Pin/Unpin Sync & Full App Themes:\n• Live Pin/Unpin and provider arrangement now syncs instantly across the app\n• Full-app live festival themes across Home, Bottom Nav Bar, Search, Details, Settings & Player\n• Real-time Pro Pass activation via Gmail, Redeem Code, or ₹99 UPI UTR",
+  "changelog": "VerseStream v3.3 — Smart Provider Sync & Full App Live Themes:\n• Keeps your custom provider arrangement & pins safe while syncing new updates automatically\n• Full-app live festival themes across Home, Glossy Nav Bar, Search, Details, Settings & Player\n• Real-time Pro Pass activation via Gmail, Redeem Code, or ₹99 UPI UTR",
   "forceUpdate": false
 }
