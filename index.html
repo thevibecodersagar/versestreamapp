@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>VerseStream v2.0 — Movies, Live TV, Anime &amp; Music App</title>
+  <title>VerseStream v2.0 â€” Movies, Live TV, Anime &amp; Music App</title>
   <meta name="description"
-    content="Download VerseStream v2.0 APK for Android, Android TV, Firestick &amp; Web. Watch Movies, Series, Anime, Live TV &amp; Music across 20+ servers. Free &amp; ₹99/mo Ad-Free.">
+    content="Download VerseStream v2.0 APK for Android, Android TV, Firestick &amp; Web. Watch Movies, Series, Anime, Live TV &amp; Music across 20+ servers. Free &amp; â‚¹99/mo Ad-Free.">
   <meta name="author" content="VerseStream">
   <meta name="creator" content="VerseStream">
   <meta name="keywords"
@@ -23,14 +23,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://versestreamapp.com/">
   <meta property="og:site_name" content="VerseStream">
-  <meta property="og:title" content="VerseStream — Watch Anything, Anytime. (Official App v2.0)">
+  <meta property="og:title" content="VerseStream â€” Watch Anything, Anytime. (Official App v2.0)">
   <meta property="og:description"
-    content="Stream Movies, Web Series, Anime, K-Dramas, Live TV & Music across 20+ servers on Android, Android TV, Fire TV & Web. Free & ₹99/mo Ad-Free.">
+    content="Stream Movies, Web Series, Anime, K-Dramas, Live TV & Music across 20+ servers on Android, Android TV, Fire TV & Web. Free & â‚¹99/mo Ad-Free.">
   <meta property="og:image" content="https://versestreamapp.com/assets/versestream-banner.jpg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="576">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VerseStream — Official Streaming App v2.0">
+  <meta name="twitter:title" content="VerseStream â€” Official Streaming App v2.0">
   <meta name="twitter:description"
     content="Download VerseStream APK for Android, TV & Firestick. Movies, Series, Anime, Live TV & Music.">
   <meta name="twitter:image" content="https://versestreamapp.com/assets/versestream-banner.jpg">
@@ -78,7 +78,7 @@
       "applicationCategory": "MultimediaApplication",
       "softwareVersion": "2.0",
       "url": "https://versestreamapp.com/",
-      "downloadUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=99",
+      "downloadUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=100",
       "image": "https://versestreamapp.com/assets/logo.png",
       "description": "Client-side multi-media streaming player for Movies, Series, Anime, K-Dramas, Live TV, Music and Games across 20+ servers.",
       "offers": [
@@ -104,15 +104,15 @@
           "name": "Is VerseStream safe & legal to install?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. VerseStream is a non-hosting client-side media player (similar to Kodi or VLC) and operates under 17 U.S.C. § 512 DMCA Safe Harbor guidelines."
+            "text": "Yes. VerseStream is a non-hosting client-side media player (similar to Kodi or VLC) and operates under 17 U.S.C. Â§ 512 DMCA Safe Harbor guidelines."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I get the ₹99/month Ad-Free Pro plan?",
+          "name": "How do I get the â‚¹99/month Ad-Free Pro plan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open VerseStream Settings inside the app or join our official Telegram channel (@viewverseofficial) to activate 100% Ad-Free 4K streaming for ₹99/month."
+            "text": "Open VerseStream Settings inside the app or join our official Telegram channel (@viewverseofficial) to activate 100% Ad-Free 4K streaming for â‚¹99/month."
           }
         },
         {
@@ -527,6 +527,48 @@
       animation-delay: .55s
     }
 
+    .redeem-wrap {
+      position: relative;
+      display: inline-flex;
+      overflow: visible;
+    }
+    .redeem-santa-btn {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, rgba(28, 12, 16, 0.96), rgba(45, 14, 22, 0.96)) !important;
+      border: 1px solid rgba(255, 184, 77, 0.55) !important;
+      color: #fff !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: visible;
+    }
+    .redeem-santa-btn:hover {
+      border-color: rgba(255, 214, 0, 0.9) !important;
+      box-shadow: 0 10px 28px rgba(255, 56, 92, 0.28);
+    }
+    .santa-climber {
+      position: absolute;
+      right: 6px;
+      top: -42px;
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 52%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 52%, #000 52%, transparent 78%);
+      transform-origin: center bottom;
+      animation: santaClimbHop 4.8s cubic-bezier(.34, 1.4, .64, 1) infinite;
+    }
+    @keyframes santaClimbHop {
+      0%   { transform: translateY(36px) scale(0.72); opacity: 0; z-index: 1; }
+      14%  { transform: translateY(16px) scale(0.92); opacity: 1; z-index: 1; }
+      28%  { transform: translateY(-6px) scale(1.05) rotate(-3deg); opacity: 1; z-index: 4; }
+      42%  { transform: translateY(2px) scale(1) rotate(2deg); opacity: 1; z-index: 4; }
+      60%  { transform: translateY(-2px) scale(1.02) rotate(-1deg); opacity: 1; z-index: 4; }
+      80%  { transform: translateY(2px) scale(1); opacity: 1; z-index: 4; }
+      93%  { transform: translateY(22px) scale(0.84); opacity: 0.25; z-index: 1; }
+      100% { transform: translateY(36px) scale(0.72); opacity: 0; z-index: 1; }
+    }
     @keyframes rise {
       to {
         transform: none
@@ -2605,18 +2647,18 @@
         <a href="#dmca">DMCA</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99"
+      <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100"
         download="VerseStream.apk" data-version="universal"
-        onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">Download</a>
+        onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">Download</a>
     </div>
   </nav>
 
   <div class="dock" id="dock">
     <img src="assets/logo.png" alt="VerseStream Logo" width="38" height="38">
-    <div><b>VerseStream</b><small>v2.0 · Free &amp; ₹99/mo Ad-Free</small></div>
-    <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99" download="VerseStream.apk"
+    <div><b>VerseStream</b><small>v2.0 Â· Free &amp; â‚¹99/mo Ad-Free</small></div>
+    <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100" download="VerseStream.apk"
       data-version="universal"
-      onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">Download</a>
+      onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">Download</a>
   </div>
 
   <header class="hero" id="download">
@@ -2632,11 +2674,11 @@
           <span class="ln"><span class="g">Share nothing.</span></span>
         </h1>
         <p class="lead">One clean app for Movies, Series, Anime, K-Dramas, Live TV, Music &amp; Games across 20+ fast
-          servers. Free forever or ₹99/mo 100% Ad-Free.</p>
+          servers. Free forever or â‚¹99/mo 100% Ad-Free.</p>
         <div class="cta">
-          <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99"
+          <a class="btn btn-p no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100"
             download="VerseStream.apk" data-version="universal"
-            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">
+            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
               stroke-linecap="round">
               <path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" />
@@ -2645,12 +2687,25 @@
           </a>
           <a class="btn btn-g" href="https://waveflix.online" target="_blank" rel="noopener noreferrer">Web Stream
             Hub</a>
+          <span class="redeem-wrap">
+            <img class="santa-climber" src="/assets/santa-claus.jpg" alt="" aria-hidden="true" />
+            <a class="btn redeem-santa-btn no-popunder" href="/redeem-codes">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffd600" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+              Redeem Codes
+            </a>
+          </span>
         </div>
         <div class="meta">
           <span><i class="dot"></i>Live Verified Downloads: <strong class="live-count-pill"
               id="hero-total-downloads">0</strong></span>
-          <span>All Android 6–16 Devices</span>
-          <span>Free &amp; ₹99/mo Ad-Free</span>
+          <span>All Android 6â€“16 Devices</span>
+          <span>Free &amp; â‚¹99/mo Ad-Free</span>
         </div>
         <div class="devices-row" aria-label="Supported Platforms">
           <a href="#install" class="dev-pill" onclick="selectInstallTab('phone')">
@@ -2720,7 +2775,7 @@
                   stroke-width="2.6">
                   <path d="m5 12 5 5 9-10" />
                 </svg></span>
-              <span><b>Free &amp; ₹99/mo</b><small>100% Ad-Free Pro Plan</small></span>
+              <span><b>Free &amp; â‚¹99/mo</b><small>100% Ad-Free Pro Plan</small></span>
             </div>
             <div class="chip c3">
               <div class="row"><b style="color:var(--tx);font-size:12.5px">4K HDR Playback</b><span>2160p</span></div>
@@ -2784,14 +2839,14 @@
           </svg></div>
       </div>
       <div class="chapters">
-        <button class="on">01 · Instant Seek</button>
-        <button>02 · Cinema Controls</button>
-        <button>03 · Multi-Audio &amp; HD</button>
-        <button>04 · Sources &amp; Subtitles</button>
-        <button>05 · Dialogue Boost</button>
+        <button class="on">01 Â· Instant Seek</button>
+        <button>02 Â· Cinema Controls</button>
+        <button>03 Â· Multi-Audio &amp; HD</button>
+        <button>04 Â· Sources &amp; Subtitles</button>
+        <button>05 Â· Dialogue Boost</button>
       </div>
       <div class="tour-caption reveal" id="tourCaption">
-        <span class="tbadge" id="tourLiveBadge">00:00 · Feature 01</span>
+        <span class="tbadge" id="tourLiveBadge">00:00 Â· Feature 01</span>
         <div>
           <b id="tourLiveTitle">Instant Stream &amp; Fast Scrubbing</b>
           <small id="tourLiveDesc">Adaptive 720p to 1080p Full HD playback with zero-lag timeline seeking on Netflix HD
@@ -2884,7 +2939,7 @@
     <div class="wrap">
       <div class="reveal">
         <span class="eyebrow">Plans</span>
-        <h2 class="display">Free forever, or ₹99/mo Ad-Free.</h2>
+        <h2 class="display">Free forever, or â‚¹99/mo Ad-Free.</h2>
         <p class="lead">Stream every server for free, or upgrade to Ad-Free Pro for an uninterrupted 4K cinema
           experience.</p>
       </div>
@@ -2892,7 +2947,7 @@
         <div class="plan reveal">
           <div>
             <span class="ptag">Free Plan</span>
-            <div class="price">₹0 <small>/ month</small></div>
+            <div class="price">â‚¹0 <small>/ month</small></div>
             <p style="color:var(--mut);font-size:14.5px">Full access to Movies, Series, Anime, Live TV &amp; Music with
               standard ad support.</p>
             <ul>
@@ -2903,14 +2958,14 @@
             </ul>
           </div>
           <a class="btn btn-g no-popunder" style="justify-content:center"
-            href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99" download="VerseStream.apk" data-version="universal"
-            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">Download
+            href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100" download="VerseStream.apk" data-version="universal"
+            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">Download
             Free APK</a>
         </div>
         <div class="plan pro reveal">
           <div>
             <span class="ptag">100% Ad-Free Pro</span>
-            <div class="price">₹99 <small>/ month</small></div>
+            <div class="price">â‚¹99 <small>/ month</small></div>
             <p style="color:var(--tx);font-size:14.5px;opacity:.9">Zero ads, zero interruptions, priority 4K Ultra-HD
               playback &amp; fastest server routing.</p>
             <ul>
@@ -2921,7 +2976,7 @@
             </ul>
           </div>
           <a class="btn btn-p" style="justify-content:center" href="https://t.me/viewverseofficial" target="_blank"
-            rel="noopener noreferrer">Get Ad-Free Pro (₹99/mo)</a>
+            rel="noopener noreferrer">Get Ad-Free Pro (â‚¹99/mo)</a>
         </div>
       </div>
     </div>
@@ -2946,7 +3001,7 @@
             <div class="ui">
               <div class="ui-bar">versestreamapp.com</div>
               <div class="ui-dl"><span class="ui-ic">APK</span>
-                <div><b>VerseStream.apk</b><small>v2.0 · Download complete</small></div><span class="ui-btn">Open</span>
+                <div><b>VerseStream.apk</b><small>v2.0 Â· Download complete</small></div><span class="ui-btn">Open</span>
               </div>
             </div>
           </div>
@@ -2990,12 +3045,12 @@
       <div class="steps" data-panel="tv" hidden>
         <div class="step"><span class="n">01</span>
           <h4>Install Downloader</h4>
-          <p>Search for “Downloader by AFTVnews” in your TV's Play Store / Amazon Store and install it.</p>
+          <p>Search for â€œDownloader by AFTVnewsâ€ in your TV's Play Store / Amazon Store and install it.</p>
           <div class="shot">
             <div class="ui">
               <div class="ui-card">
                 <div class="ui-search">Downloader by AFTVnews</div>
-                <div class="ui-dl" style="margin-top:8px"><span class="ui-ic" style="background:#FF8A00">D↓</span>
+                <div class="ui-dl" style="margin-top:8px"><span class="ui-ic" style="background:#FF8A00">Dâ†“</span>
                   <div><b>Downloader</b><small>AFTVnews.com</small></div><span class="ui-btn">Install</span>
                 </div>
               </div>
@@ -3022,7 +3077,7 @@
                     class="ui-btn" style="background:#FF8A00">Go</span>
                 </div>
                 <div class="ui-dl" style="margin-top:8px"><span class="ui-ic">APK</span>
-                  <div><b>VerseStream.apk</b><small>aftv.news/8232505 · Downloading...</small></div>
+                  <div><b>VerseStream.apk</b><small>aftv.news/8232505 Â· Downloading...</small></div>
                 </div>
               </div>
             </div>
@@ -3055,7 +3110,7 @@
         <div class="step"><span class="n">01</span>
           <h4>Web Player or Emulator</h4>
           <p>Watch instantly at waveflix.online, or use BlueStacks for the full APK on PC/Mac.</p><a class="code"
-            href="https://waveflix.online" target="_blank" rel="noopener">Open Web Hub ↗</a>
+            href="https://waveflix.online" target="_blank" rel="noopener">Open Web Hub â†—</a>
           <div class="shot">
             <div class="ui">
               <div class="ui-win"><i></i><i></i><i></i>
@@ -3069,14 +3124,14 @@
         <div class="step"><span class="n">02</span>
           <h4>Download APK</h4>
           <p>Download VerseStream.apk directly to your Windows or Mac computer.</p><a class="code no-popunder"
-            href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99" download="VerseStream.apk" data-version="universal"
-            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">Download
+            href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100" download="VerseStream.apk" data-version="universal"
+            onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">Download
             for PC</a>
           <div class="shot">
             <div class="ui">
               <div class="ui-bar">versestreamapp.com</div>
               <div class="ui-dl"><span class="ui-ic">APK</span>
-                <div><b>VerseStream.apk</b><small>Universal · PC / Mac</small></div>
+                <div><b>VerseStream.apk</b><small>Universal Â· PC / Mac</small></div>
               </div>
             </div>
           </div>
@@ -3116,7 +3171,7 @@
           <p class="shield" style="margin-top:16px">Client-side.<br>Non-<span>hosting.</span></p>
         </div>
         <p class="lead">VerseStream is strictly a client-side multi-media player and indexing engine compliant with 17
-          U.S.C. § 512 (DMCA Safe Harbor). We host zero media files.</p>
+          U.S.C. Â§ 512 (DMCA Safe Harbor). We host zero media files.</p>
       </div>
       <div class="pgrid">
         <div class="pc reveal">
@@ -3150,22 +3205,22 @@
               <path d="M8 10V7a4 4 0 0 1 8 0v3" />
             </svg>
           </div>
-          <h4>24–48h DMCA response</h4>
+          <h4>24â€“48h DMCA response</h4>
           <p>Copyright owners can submit notices to dmca@versestreamapp.com for fast index removal.</p>
         </div>
       </div>
       <div class="ledger reveal">
-        <div class="h"><b>DMCA Rules, Regulations &amp; Compliance Ledger</b><small>17 U.S.C. § 512 ·
+        <div class="h"><b>DMCA Rules, Regulations &amp; Compliance Ledger</b><small>17 U.S.C. Â§ 512 Â·
             dmca@versestreamapp.com</small></div>
         <div class="lg">
           <ul>
             <li class="lbl yes">Platform Rules &amp; Compliance</li>
-            <li><em>Non-Hosting Media Engine</em> — VerseStream acts solely as a playback tool (like VLC or Kodi) on
+            <li><em>Non-Hosting Media Engine</em> â€” VerseStream acts solely as a playback tool (like VLC or Kodi) on
               user hardware.</li>
-            <li><em>User Responsibility</em> — Users must ensure third-party sources accessed comply with local
+            <li><em>User Responsibility</em> â€” Users must ensure third-party sources accessed comply with local
               copyright laws.</li>
-            <li><em>Fast Takedown SLA</em> — Valid DMCA notices sent to <a href="mailto:dmca@versestreamapp.com"
-                style="color:var(--v1);text-decoration:underline">dmca@versestreamapp.com</a> are actioned within 24–48
+            <li><em>Fast Takedown SLA</em> â€” Valid DMCA notices sent to <a href="mailto:dmca@versestreamapp.com"
+                style="color:var(--v1);text-decoration:underline">dmca@versestreamapp.com</a> are actioned within 24â€“48
               hours.</li>
           </ul>
           <ul>
@@ -3193,14 +3248,14 @@
             <li>Zero-lag TV startup with automatic Phone / TV / Emulator layout detection (no setup screen lag) &amp;
               0ms external popup blocker</li>
             <li>Universal 4-ABI support (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>,
-              <code>x86</code>) for all old &amp; new Android 6–16 phones, TVs &amp; Emulators
+              <code>x86</code>) for all old &amp; new Android 6â€“16 phones, TVs &amp; Emulators
             </li>
             <li>New 2.3s OTT cinematic launch animation with VerseStream logo glow &amp; smooth zoom-in transition</li>
             <li>Instant auto-profile login: opens Guest (VerseStream) or your signed-in Google profile automatically
               without prompting</li>
             <li>Brand-new sleek UI with bottom MultiMedia tab (Live TV, SmartTube, Music, Dramas, Games)</li>
             <li>20+ optimized servers: MoviesHunt, Netflix, Prime Video, Hotstar, Disney+, AnimeVilla &amp; more</li>
-            <li>New Free (₹0) &amp; Ad-Free Pro (₹99/mo) experience with D-Pad remote navigation &amp; 4K HDR dual-audio
+            <li>New Free (â‚¹0) &amp; Ad-Free Pro (â‚¹99/mo) experience with D-Pad remote navigation &amp; 4K HDR dual-audio
               playback</li>
           </ul>
         </article>
@@ -3217,12 +3272,12 @@
         <details>
           <summary>Is VerseStream safe &amp; legal to install?</summary>
           <p>Yes. VerseStream is a non-hosting client-side media player (similar to Kodi or VLC) and operates under 17
-            U.S.C. § 512 DMCA Safe Harbor guidelines.</p>
+            U.S.C. Â§ 512 DMCA Safe Harbor guidelines.</p>
         </details>
         <details>
-          <summary>How do I get the ₹99/month Ad-Free Pro plan?</summary>
+          <summary>How do I get the â‚¹99/month Ad-Free Pro plan?</summary>
           <p>Open VerseStream Settings inside the app or join our official Telegram channel (@viewverseofficial) to
-            activate 100% Ad-Free 4K streaming for ₹99/month.</p>
+            activate 100% Ad-Free 4K streaming for â‚¹99/month.</p>
         </details>
         <details>
           <summary>A server is loading slowly. What should I do?</summary>
@@ -3237,7 +3292,7 @@
         <details>
           <summary>How do copyright holders file a DMCA notice?</summary>
           <p>Send the exact URL and proof of ownership to dmca@versestreamapp.com. Valid requests are processed within
-            24–48 hours.</p>
+            24â€“48 hours.</p>
         </details>
       </div>
     </div>
@@ -3245,11 +3300,11 @@
 
   <div class="final reveal">
     <h2 class="display">Ready when you are.</h2>
-    <p>Movies, Series, Anime, Live TV &amp; Music. Free or ₹99/mo Ad-Free.</p>
+    <p>Movies, Series, Anime, Live TV &amp; Music. Free or â‚¹99/mo Ad-Free.</p>
     <div class="cta" style="justify-content:center;margin:0">
-      <a class="btn no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=99" download="VerseStream.apk"
+      <a class="btn no-popunder" href="/downloads/VerseStream%20Apk/VerseStream.apk?v=100" download="VerseStream.apk"
         data-version="universal"
-        onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=99', 'VerseStream.apk', 'universal')">Download
+        onclick="handleApkDownload(event, '/downloads/VerseStream%20Apk/VerseStream.apk?v=100', 'VerseStream.apk', 'universal')">Download
         VerseStream</a>
       <a class="btn btn-g" href="https://t.me/viewverseofficial" target="_blank" rel="noopener noreferrer">Join
         Telegram</a>
@@ -3292,6 +3347,7 @@
               <li><a href="https://t.me/viewverseofficial" target="_blank" rel="noopener noreferrer">Telegram Hub</a>
               </li>
               <li><a href="https://waveflix.online" target="_blank" rel="noopener noreferrer">Web Stream Hub</a></li>
+              <li><a href="/redeem-codes">Christmas Redeem Codes</a></li>
               <li><a href="https://github.com/thevibecodersagar/versestreamapp" target="_blank"
                   rel="noopener noreferrer">GitHub</a></li>
             </ul>
@@ -3335,11 +3391,11 @@
     // Tour video + live synced feature definitions (sound strictly muted)
     const vid = document.querySelector('[data-tour]'), CH = [0, 6, 12, 15, 18];
     const TOUR_FEATURES = [
-      { badge: '00:00 · Feature 01', title: 'Instant Stream & Fast Scrubbing', desc: 'Adaptive 720p to 1080p Full HD playback with zero-lag timeline seeking on Netflix HD & multi-servers.' },
-      { badge: '00:06 · Feature 02', title: 'Full-Screen Cinema Player Controls', desc: 'Clean gesture-friendly player with Lock, Resize, Playback Speed (1.00x), Source Switcher, Tracks & Compressor.' },
-      { badge: '00:12 · Feature 03', title: 'Multi-Quality & Dual-Audio Tracks', desc: 'Switch resolution (1920x1080, 1280x720, 854x480) and Hindi, English, Korean, Tamil, Telugu & Spanish audio tracks.' },
-      { badge: '00:15 · Feature 04', title: 'Sources & Custom Subtitles', desc: 'Change stream servers mid-play or load Arabic, Spanish, English [CC] subtitles from local storage or the internet.' },
-      { badge: '00:18 · Feature 05', title: 'Audio Compressor & Dialogue Boost', desc: 'Built-in -24 dB / +12 dB audio equalizer with Light, Dialogue Boost & Heavy presets for crystal-clear voices.' }
+      { badge: '00:00 Â· Feature 01', title: 'Instant Stream & Fast Scrubbing', desc: 'Adaptive 720p to 1080p Full HD playback with zero-lag timeline seeking on Netflix HD & multi-servers.' },
+      { badge: '00:06 Â· Feature 02', title: 'Full-Screen Cinema Player Controls', desc: 'Clean gesture-friendly player with Lock, Resize, Playback Speed (1.00x), Source Switcher, Tracks & Compressor.' },
+      { badge: '00:12 Â· Feature 03', title: 'Multi-Quality & Dual-Audio Tracks', desc: 'Switch resolution (1920x1080, 1280x720, 854x480) and Hindi, English, Korean, Tamil, Telugu & Spanish audio tracks.' },
+      { badge: '00:15 Â· Feature 04', title: 'Sources & Custom Subtitles', desc: 'Change stream servers mid-play or load Arabic, Spanish, English [CC] subtitles from local storage or the internet.' },
+      { badge: '00:18 Â· Feature 05', title: 'Audio Compressor & Dialogue Boost', desc: 'Built-in -24 dB / +12 dB audio equalizer with Light, Dialogue Boost & Heavy presets for crystal-clear voices.' }
     ];
     const tourBadge = document.getElementById('tourLiveBadge'), tourTitle = document.getElementById('tourLiveTitle'), tourDesc = document.getElementById('tourLiveDesc');
     const setTourFeature = i => {
@@ -3414,7 +3470,7 @@
         if (!btn) return;
         const orig = btn.dataset.orig || btn.textContent;
         btn.dataset.orig = orig;
-        btn.textContent = 'Copied ✓';
+        btn.textContent = 'Copied âœ“';
         btn.classList.add('copied');
         setTimeout(() => {
           btn.textContent = orig;
@@ -3593,7 +3649,7 @@
         },
         {
           name: 'get_versestream_plans',
-          description: 'Get VerseStream Free (₹0/month) and Ad-Free Pro (₹99/month) plan details.',
+          description: 'Get VerseStream Free (â‚¹0/month) and Ad-Free Pro (â‚¹99/month) plan details.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           execute: async () => ({
             plans: [
@@ -3641,6 +3697,173 @@
         } catch (e) { }
       });
     })();
+  </script>
+  <style>
+    #vs-live-strip {
+      display: none; position: sticky; top: 0; z-index: 9998; width: 100%;
+      padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 700;
+      background: linear-gradient(90deg, #dc2626, #ea580c); color: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    #vs-live-strip.maint { background: #1e293b; border-bottom: 2px solid #f59e0b; }
+    #vs-hub-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 9997;
+      padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+      background: #dc2626; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(220,38,38,0.35); display: inline-flex; align-items: center; gap: 7px;
+    }
+    #vs-hub-modal {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    #vs-hub-modal.open { display: flex; }
+    .vs-hub-card {
+      width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto;
+      background: #ffffff; color: #0f172a; border-radius: 16px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(15,23,42,0.28); font-family: inherit;
+    }
+    .vs-hub-card h3 { font-size: 17px; font-weight: 800; margin: 0 0 10px; }
+    .vs-hub-item {
+      padding: 10px 12px; border-radius: 10px; background: #f8fafc;
+      border: 1px solid #e2e8f0; margin-bottom: 8px; font-size: 13px;
+    }
+    .vs-hub-input {
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1;
+      font-size: 13px; margin-bottom: 8px; color: #0f172a; background: #fff;
+    }
+  </style>
+  <div id="vs-live-strip"></div>
+  <button id="vs-hub-fab" onclick="document.getElementById('vs-hub-modal').classList.add('open')">Updates &amp; Request</button>
+  <div id="vs-hub-modal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="vs-hub-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">VerseStream Live Updates &amp; Requests</h3>
+        <button onclick="document.getElementById('vs-hub-modal').classList.remove('open')" style="border:none;background:#f1f5f9;padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer">Close</button>
+      </div>
+      <div id="vs-hub-spot"></div>
+      <div id="vs-hub-plans"></div>
+      <div id="vs-hub-notifs"></div>
+      <div id="vs-hub-mirrors"></div>
+      <h4 style="font-size:14px;font-weight:800;margin:14px 0 8px">Request Movie / Report Issue</h4>
+      <select id="vs-rep-type" class="vs-hub-input">
+        <option value="request">Movie / Series Request</option>
+        <option value="broken">Broken Stream / Link Report</option>
+      </select>
+      <input id="vs-rep-title" class="vs-hub-input" placeholder="Movie or Provider Name..." />
+      <input id="vs-rep-details" class="vs-hub-input" placeholder="Details (language, quality, issue)..." />
+      <button onclick="submitVsReport()" style="width:100%;padding:10px;border:none;border-radius:9px;background:#dc2626;color:#fff;font-weight:700;cursor:pointer">Submit Request</button>
+      <div id="vs-rep-msg" style="font-size:12px;margin-top:6px;font-weight:700"></div>
+    </div>
+  </div>
+  <script>
+    (async function initVerseStreamLiveConfig() {
+      let cfg = null;
+      try {
+        const r = await fetch('/api/app-config');
+        const j = await r.json();
+        if (j && j.ok && j.config) cfg = j.config;
+      } catch (_) {}
+      if (!cfg) {
+        try {
+          const fsRes = await fetch('https://firestore.googleapis.com/v1/projects/versestream-1226d/databases/(default)/documents/app_config/live');
+          const fsJson = await fsRes.json();
+          const raw = fsJson && fsJson.fields && fsJson.fields.json && fsJson.fields.json.stringValue;
+          if (raw) cfg = JSON.parse(raw);
+        } catch (_) {}
+      }
+      if (!cfg) return;
+
+      const THEME_PALETTES = {
+        default:   { grad: 'linear-gradient(90deg, #dc2626, #ea580c)', accent: '#dc2626', label: '' },
+        christmas: { grad: 'linear-gradient(90deg, #dc2626, #15803d)', accent: '#dc2626', label: 'Merry Christmas Â· VerseStream Holiday Edition' },
+        newyear:   { grad: 'linear-gradient(90deg, #1e1b4b, #d97706)', accent: '#d97706', label: 'Happy New Year 2027 Â· Special Pro Deals' },
+        diwali:    { grad: 'linear-gradient(90deg, #b45309, #f59e0b)', accent: '#d97706', label: 'Happy Diwali Â· Festival of Lights' },
+        holi:      { grad: 'linear-gradient(90deg, #db2777, #0891b2)', accent: '#db2777', label: 'Happy Holi Â· Festival of Colors' },
+        eid:       { grad: 'linear-gradient(90deg, #047857, #d97706)', accent: '#047857', label: 'Eid Mubarak Â· Festive Stream Edition' },
+        republic:  { grad: 'linear-gradient(90deg, #ea580c, #16a34a)', accent: '#ea580c', label: 'Proud Indian Streaming Â· Jai Hind' },
+        navratri:  { grad: 'linear-gradient(90deg, #b91c1c, #ea580c)', accent: '#c2410c', label: 'Shubh Navratri Â· Festive Streaming' },
+        cricket:   { grad: 'linear-gradient(90deg, #1d4ed8, #0284c7)', accent: '#1d4ed8', label: 'Cricket Season Live Â· Watch All Matches' },
+        valentine: { grad: 'linear-gradient(90deg, #be185d, #e11d48)', accent: '#e11d48', label: 'Valentine Special Â· Watch Together' },
+        halloween: { grad: 'linear-gradient(90deg, #7c3aed, #ea580c)', accent: '#ea580c', label: 'Halloween Spooky Marathon' },
+      };
+
+      const activeThemeKey = (cfg.theme && cfg.theme.activeTheme) || 'default';
+      const pal = THEME_PALETTES[activeThemeKey] || THEME_PALETTES.default;
+      const fab = document.getElementById('vs-hub-fab');
+      if (fab) {
+        fab.style.background = pal.accent;
+        fab.style.boxShadow = `0 10px 26px ${pal.accent}55`;
+      }
+      document.documentElement.style.setProperty('--accent', pal.accent);
+
+      const strip = document.getElementById('vs-live-strip');
+      strip.style.background = pal.grad;
+      if (cfg.maintenance && cfg.maintenance.enabled) {
+        strip.classList.add('maint');
+        strip.textContent = cfg.maintenance.message || 'Maintenance in progress.';
+        strip.style.display = 'block';
+      } else if (cfg.plans && cfg.plans.flashSaleEnabled) {
+        strip.textContent = `${cfg.plans.flashSaleLabel || 'Flash Sale'} â€” Pro Pass Plans Live Now!`;
+        strip.style.display = 'block';
+      } else if (cfg.theme && cfg.theme.customBannerText) {
+        strip.textContent = cfg.theme.customBannerText;
+        strip.style.display = 'block';
+      } else if (pal.label) {
+        strip.textContent = pal.label;
+        strip.style.display = 'block';
+      } else if (cfg.announcement && cfg.announcement.enabled) {
+        strip.textContent = `${cfg.announcement.title}: ${cfg.announcement.message}`;
+        strip.style.display = 'block';
+      }
+
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const spotEl = document.getElementById('vs-hub-spot');
+      if (Array.isArray(cfg.spotlight) && cfg.spotlight.length) {
+        spotEl.innerHTML = `<h4 style="font-size:13.5px;font-weight:800;margin:8px 0">Trending Spotlight</h4>` +
+          cfg.spotlight.map(s => `<div class="vs-hub-item"><strong>${esc(s.title)}</strong> Â· <span style="color:#dc2626">${esc(s.badge)}</span></div>`).join('');
+      }
+      const plansEl = document.getElementById('vs-hub-plans');
+      if (cfg.plans && Array.isArray(cfg.plans.items) && cfg.plans.items.length) {
+        plansEl.innerHTML = `<h4 style="font-size:13.5px;font-weight:800;margin:10px 0 6px">Pro Pass Plans</h4>` +
+          cfg.plans.items.filter(p => p.enabled !== false).map(p => `<div class="vs-hub-item"><strong>${esc(p.name)}</strong> (${p.days} days) â€” <strong>â‚¹${p.priceInr}</strong></div>`).join('');
+      }
+      const notifsEl = document.getElementById('vs-hub-notifs');
+      if (Array.isArray(cfg.notifications) && cfg.notifications.length) {
+        notifsEl.innerHTML = `<h4 style="font-size:13.5px;font-weight:800;margin:10px 0 6px">Latest Updates</h4>` +
+          cfg.notifications.slice(0, 5).map(n => `<div class="vs-hub-item"><strong>${esc(n.title)}</strong> <small style="color:#64748b">[${esc(n.tag)}]</small><div>${esc(n.body)}</div></div>`).join('');
+      }
+      const mirEl = document.getElementById('vs-hub-mirrors');
+      if (cfg.siteContent && Array.isArray(cfg.siteContent.downloadMirrors) && cfg.siteContent.downloadMirrors.length) {
+        mirEl.innerHTML = `<h4 style="font-size:13.5px;font-weight:800;margin:10px 0 6px">APK Download Mirrors</h4>` +
+          cfg.siteContent.downloadMirrors.map(m => `<div class="vs-hub-item"><a href="${esc(m.url)}" target="_blank" style="color:#dc2626;font-weight:700;text-decoration:none">${esc(m.label)}</a></div>`).join('');
+      }
+    })();
+
+    async function submitVsReport() {
+      const type = document.getElementById('vs-rep-type').value;
+      const title = document.getElementById('vs-rep-title').value.trim();
+      const details = document.getElementById('vs-rep-details').value.trim();
+      const msg = document.getElementById('vs-rep-msg');
+      if (!title) { msg.textContent = 'Please enter a title.'; msg.style.color = '#dc2626'; return; }
+      try {
+        const r = await fetch('/api/reports', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type, title, details })
+        }).then(x => x.json());
+        if (r.ok) {
+          document.getElementById('vs-rep-title').value = '';
+          document.getElementById('vs-rep-details').value = '';
+          msg.textContent = 'Submitted! Admin will review it shortly.';
+          msg.style.color = '#15803d';
+        } else {
+          msg.textContent = r.error || 'Failed to submit';
+          msg.style.color = '#dc2626';
+        }
+      } catch (e) {
+        msg.textContent = 'Network error'; msg.style.color = '#dc2626';
+      }
+    }
   </script>
 </body>
 

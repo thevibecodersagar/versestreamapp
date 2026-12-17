@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VerseStream Admin Control Panel</title>
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #dc2626;
+      --brand-hover: #b91c1c;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-green {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+      border-color: #15803d;
+    }
+
+    .btn-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .btn-red:hover {
+      background: #fecaca;
+      border-color: #f87171;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-box h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .login-box p {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .card p.desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .switch-row span {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .toggle {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .list-item strong {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .plugin-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .plugin-card.active {
+      background: #f0fdf4;
+      border-color: var(--green-border);
+    }
+
+    .plugin-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .plugin-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .code-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 10px;
+    }
+
+    .code-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-family: ui-monospace, 'Cascadia Code', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .code-mini.avail {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .code-mini.reserved {
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      color: #c2410c;
+    }
+
+    .code-mini.taken {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .code-mini.taken span.code-txt {
+      text-decoration: line-through;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      border: 1px solid #334155;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+      z-index: 90;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" alt="VerseStream" />
+        <span>VerseStream</span>
+        <span class="pill-tag">ADMIN PANEL</span>
+      </a>
+      <div class="row">
+        <a class="btn" href="/redeem-codes" target="_blank">View Redeem Page</a>
+        <a class="btn" href="/">Home</a>
+        <button class="btn btn-red" id="logout-btn" style="display:none" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+
+    <div id="login-view" class="login-box">
+      <h2>Admin Sign In</h2>
+      <p>Enter your VerseStream Admin password to manage Providers, Redeem Codes, Ads, and OTA Updates.</p>
+      <div class="field">
+        <input type="password" id="admin-pass" placeholder="Enter Admin Password"
+          onkeydown="if(event.key==='Enter')login()" />
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="login()">Unlock Admin Panel</button>
+      <p id="login-err" style="color:var(--red);margin-top:10px;margin-bottom:0;display:none"></p>
+    </div>
+
+    <div id="dash-view" style="display:none">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">Active Providers</div>
+          <div class="kpi-val" id="kpi-prov">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Repositories</div>
+          <div class="kpi-val" id="kpi-repos">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Redeem Codes</div>
+          <div class="kpi-val" id="kpi-codes">0 / 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">Ads System</div>
+          <div class="kpi-val" id="kpi-ads">ON</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">App Version</div>
+          <div class="kpi-val" id="kpi-ver">v2.5</div>
+        </div>
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('tab-redeem', this)">Redeem Page &amp; Codes</button>
+        <button class="nav-tab" onclick="showTab('tab-providers', this)">Providers &amp; Repos</button>
+        <button class="nav-tab" onclick="showTab('tab-users', this); loadFirebaseOverview()">Admin Pro &amp; UTRs</button>
+        <button class="nav-tab" onclick="showTab('tab-selfpaid', this); loadFirebaseOverview()">Self-Paid Users</button>
+        <button class="nav-tab" onclick="showTab('tab-ads', this)">Ads, Plans &amp; UPI</button>
+        <button class="nav-tab" onclick="showTab('tab-content', this); loadReports()">Content, Theme &amp; Reports</button>
+        <button class="nav-tab" onclick="showTab('tab-growth', this)">Growth &amp; Automation</button>
+        <button class="nav-tab" onclick="showTab('tab-analytics', this); loadAnalytics()">Analytics</button>
+        <button class="nav-tab" onclick="showTab('tab-ota', this)">System, Notices &amp; OTA</button>
+      </div>
+
+      <!-- TAB 1: REDEEM PAGE & CODES -->
+      <div id="tab-redeem" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Redeem Page Availability</h3>
+            <p class="desc">Switch the public Redeem Codes page between Coming Soon countdown and Live Giveaway.</p>
+            <div class="field">
+              <label>Page Mode</label>
+              <select id="rp-mode">
+                <option value="coming_soon">Coming Soon (Countdown Locked)</option>
+                <option value="live">Live (Codes Unlocked)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Auto-Unlock Date &amp; Time (ISO with +05:30)</label>
+              <input type="text" id="rp-unlock" placeholder="2026-12-20T12:00:00+05:30" />
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" onclick="saveRedeemSettings()">Save Redeem Settings</button>
+              <button class="btn btn-green" onclick="quickSetMode('live')">Set Live Now</button>
+              <button class="btn btn-red" onclick="quickSetMode('coming_soon')">Lock (Coming Soon)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Manage Redeem Codes (<span id="code-stats">0 / 50</span>)</h3>
+            <p class="desc">Add new codes or reset copied/claimed codes back to Available (Green).</p>
+            <div class="field">
+              <label>New Code</label>
+              <input type="text" id="new-code-input" placeholder="e.g. XMAS26-GIFT99" />
+            </div>
+            <div class="grid-2" style="gap:10px;margin-bottom:10px">
+              <div class="field" style="margin-bottom:0">
+                <label>Valid Until Date (Optional)</label>
+                <input type="date" id="new-code-date" onchange="syncManualDateToDays()" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>Validity (Days)</label>
+                <input type="number" id="new-code-days" value="30" min="1" max="3650" />
+              </div>
+            </div>
+            <div class="row" style="margin-bottom:12px">
+              <button class="btn btn-green" onclick="addNewCode()">Add &amp; Sync to Firebase</button>
+              <button class="btn btn-red" onclick="resetCodes()">Reset ALL to Green</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <h3>Festival Redeem Code Generator (Auto-Sync to Firebase)</h3>
+          <p class="desc">Kisi bhi festival ya offer ke liye apni marzi ke custom prefix, count aur validity (days) ke
+            saath bulk redeem codes generate karein. Saare codes automatic Firebase Firestore
+            (<code>redeem_codes</code>) me add ho jayenge.</p>
+          <div class="grid-2">
+            <div>
+              <div class="field">
+                <label>Festival / Campaign Name</label>
+                <input type="text" id="gen-festival" placeholder="e.g. Diwali, Holi, New Year, Eid"
+                  oninput="autoFillPrefix()" />
+              </div>
+              <div class="field">
+                <label>Code Prefix (Auto or Custom)</label>
+                <input type="text" id="gen-prefix" placeholder="e.g. DIWALI, HOLI26, NEWYEAR" />
+              </div>
+            </div>
+            <div>
+              <div class="field">
+                <label>Number of Codes (1 - 200)</label>
+                <input type="number" id="gen-count" value="25" min="1" max="200" />
+              </div>
+              <div class="field">
+                <label>Validity (Days)</label>
+                <input type="number" id="gen-days" value="15" min="1" max="3650" />
+              </div>
+            </div>
+          </div>
+          <div class="row" style="flex-wrap:wrap;gap:16px;margin-bottom:12px">
+            <label class="row" style="font-size:13px;cursor:pointer">
+              <input type="checkbox" class="toggle" id="gen-web-add" checked />
+              <span>Website Redeem Page list me bhi add karein</span>
+            </label>
+            <label class="row" style="font-size:13px;cursor:pointer">
+              <input type="checkbox" class="toggle" id="gen-web-replace" />
+              <span>Purane website codes replace karein (sirf naye dikhein)</span>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" id="gen-btn" onclick="generateFestivalCodes()">Generate &amp; Sync to
+              Firebase</button>
+            <button class="btn btn-green" id="gen-copy-btn" style="display:none" onclick="copyGeneratedCodes()">Copy All
+              Generated Codes</button>
+            <span id="gen-status" style="font-size:12.5px;color:var(--muted)"></span>
+          </div>
+          <textarea id="gen-output" rows="4" readonly
+            style="display:none;margin-top:12px;font-family:monospace;font-size:12.5px"></textarea>
+        </div>
+
+        <div class="card">
+          <h3>Live Codes Status (Click Reset on any Red code to make it Green)</h3>
+          <div class="code-mini-grid" id="admin-codes-grid" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROVIDERS & REPOS -->
+      <div id="tab-providers" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Active App Providers (<span id="prov-count">0</span>)</h3>
+            <p class="desc">Arrange provider order, toggle visibility, or remove providers from the app config.</p>
+            <div class="field">
+              <label>Default Home Provider</label>
+              <input type="text" id="prov-default" />
+            </div>
+            <div id="prov-list" style="max-height:420px;overflow-y:auto;padding-right:4px"></div>
+            <div class="row" style="margin-top:10px">
+              <input type="text" id="new-prov-name" placeholder="Add custom provider name..." style="flex:1" />
+              <button class="btn" onclick="addProvider()">Add</button>
+              <button class="btn btn-primary" onclick="saveProviders()">Save Providers</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>App Extension Repositories</h3>
+            <p class="desc">All built-in &amp; custom repositories. Click <strong>Load Plugins</strong> on any repo to
+              download/add or remove its providers.</p>
+            <div id="repo-list"></div>
+            <div class="field" style="margin-top:12px"><input type="text" id="new-repo-name"
+                placeholder="Repo Name (e.g. Custom Repo)" /></div>
+            <div class="field"><input type="text" id="new-repo-url" placeholder="https://.../repo.json" /></div>
+            <div class="row">
+              <button class="btn" onclick="addRepo()">Add Repo</button>
+              <button class="btn btn-primary" onclick="saveProviders()">Save Repos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="repo-browser-card" style="margin-top:16px">
+          <div class="row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <h3 id="rb-title" style="margin-bottom:2px">All Repository Providers</h3>
+              <p class="desc" id="rb-desc" style="margin-bottom:0">Loading all providers from Desi, AllForU, and Ayu
+                CloudStream Games...</p>
+            </div>
+            <div class="row">
+              <button class="btn" onclick="loadAllReposPlugins(true)">Refresh All</button>
+              <input type="text" id="rb-search" placeholder="Filter plugins..." oninput="renderRepoBrowser()"
+                style="width:220px" />
+            </div>
+          </div>
+          <div id="rb-tabs" class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
+          <div id="rb-list"
+            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px">
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3>Provider Domain Overrides (Anti-ISP Block)</h3>
+          <p class="desc">Agar kisi provider ki site India me block ho jaaye, to uska naya working mirror URL yahan add karein.</p>
+          <div id="override-list"></div>
+          <div class="grid-2" style="gap:10px;margin-top:8px">
+            <input type="text" id="ov-prov" placeholder="Provider Name (e.g. MoviesHunt)" />
+            <input type="text" id="ov-url" placeholder="Mirror URL (e.g. https://movieshunt.new)" />
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" onclick="addOverride()">Add Override</button>
+            <button class="btn btn-primary" onclick="saveOverrides()">Save Overrides</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ADS & UPI -->
+      <div id="tab-ads" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ads &amp; Quality Gating</h3>
+            <p class="desc">Control ad timings and quality locks in remote app config.</p>
+            <div class="switch-row"><span>Ads Enabled Globally</span><input type="checkbox" class="toggle"
+                id="ad-enabled" /></div>
+            <div class="switch-row"><span>Lock 1080p (Rewarded Ad)</span><input type="checkbox" class="toggle"
+                id="ad-1080" /></div>
+            <div class="switch-row"><span>Lock 4K Ultra HD (Pro Only)</span><input type="checkbox" class="toggle"
+                id="ad-4k" /></div>
+            <div class="field"><label>Startup Grace Period (Minutes)</label><input type="number" step="0.5"
+                id="ad-grace" /></div>
+            <div class="field"><label>Card-Click Ad Cooldown (Minutes)</label><input type="number" step="0.5"
+                id="ad-cooldown" /></div>
+            <div class="field"><label>Player Mid-Roll Break (Minutes)</label><input type="number" id="ad-midroll" />
+            </div>
+            <button class="btn btn-primary" onclick="saveAdsAndUpi()">Save Ads &amp; UPI Config</button>
+          </div>
+
+          <div class="card">
+            <h3>UPI &amp; Multi-Plan Pricing</h3>
+            <p class="desc">Remote UPI ID, Flash Sale banner, aur multiple subscription plans (App + Website me live).</p>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>Active UPI ID</label><input type="text" id="upi-id" /></div>
+              <div class="field"><label>Default Price (INR ₹)</label><input type="number" id="upi-price" /></div>
+            </div>
+            <div class="switch-row"><span>Flash Sale Active</span><input type="checkbox" class="toggle" id="plan-flash-on" /></div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>Flash Sale Label</label><input type="text" id="plan-flash-lbl" placeholder="Festive Flash Sale" /></div>
+              <div class="field"><label>Ends At (ISO)</label><input type="text" id="plan-flash-end" /></div>
+            </div>
+            <div id="plans-list" style="margin-bottom:10px"></div>
+            <div class="row" style="margin-bottom:10px">
+              <input type="text" id="new-plan-name" placeholder="Plan Name (e.g. 1 Year Pro)" style="flex:1" />
+              <input type="number" id="new-plan-days" placeholder="Days" style="width:80px" />
+              <input type="number" id="new-plan-price" placeholder="₹" style="width:80px" />
+              <button class="btn" onclick="addPlan()">Add Plan</button>
+            </div>
+            <button class="btn btn-primary" onclick="saveAdsAndUpi()">Save Ads, Plans &amp; UPI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ADMIN PRO GRANTS & UTRS -->
+      <div id="tab-users" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Add / Activate Pro Pass by Gmail</h3>
+            <p class="desc"><strong>Kya karta hai:</strong> User ka Gmail daal kar Pro Pass ON/OFF karein. Ye permanent history me save rahega aur Firebase me real-time active ho jaayega.</p>
+            <div class="field"><label>User Gmail Address</label><input type="email" id="gm-email" placeholder="e.g. username@gmail.com" /></div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>Validity (Days)</label><input type="number" id="gm-days" value="30" min="1" max="3650" /></div>
+              <div class="field"><label>Note (Optional)</label><input type="text" id="gm-note" placeholder="e.g. Telegram VIP" /></div>
+            </div>
+            <div class="row">
+              <button class="btn btn-green" onclick="grantGmailPro('grant')">Add &amp; Activate Pro (ON)</button>
+              <button class="btn btn-red" onclick="grantGmailPro('deactivate')">Deactivate (OFF)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Manual UPI UTR Whitelist</h3>
+            <p class="desc">Agar kisi user ke bank payment ka SMS delay ho gaya ho, to uska 12-digit UTR yahan se verify karein.</p>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>12-Digit UTR Number</label><input type="text" id="utr-num"
+                  placeholder="e.g. 612345678901" maxlength="12" /></div>
+              <div class="field"><label>Amount (INR ₹)</label><input type="number" id="utr-amt" value="99" min="1" />
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="addManualUtr()">Verify &amp; Save UTR to Firebase</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:10px">
+              <h3 style="margin-bottom:0">Admin-Added Pro History (<span id="ag-total">0</span>)</h3>
+              <button class="btn" style="padding:5px 10px;font-size:12px" onclick="loadFirebaseOverview()">Refresh</button>
+            </div>
+            <p class="desc" style="margin-bottom:10px">Isme sirf wahi Gmail dikhenge jo aapne khud add kiye hain. Active ya Finished filter se manage karein.</p>
+            <div class="row" style="margin-bottom:10px">
+              <button class="btn btn-primary" id="ag-tab-active" style="padding:6px 12px;font-size:12px" onclick="setAdminGrantTab('active')">Active (<span id="ag-active-cnt">0</span>)</button>
+              <button class="btn" id="ag-tab-finished" style="padding:6px 12px;font-size:12px" onclick="setAdminGrantTab('finished')">Finished (<span id="ag-fin-cnt">0</span>)</button>
+            </div>
+            <div id="ag-list" style="max-height:380px;overflow-y:auto">Loading...</div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:10px">
+              <h3 style="margin-bottom:0">Verified UPI UTRs (<span id="fb-utrs-count">0</span>)</h3>
+              <button class="btn" style="padding:5px 10px;font-size:12px" onclick="loadFirebaseOverview()">Refresh</button>
+            </div>
+            <div id="fb-utrs-list" style="max-height:420px;overflow-y:auto">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3B: SELF-PAID USERS (READ-ONLY) -->
+      <div id="tab-selfpaid" class="panel">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <div>
+              <h3 style="margin-bottom:2px">Self-Paid &amp; Redeem Users (<span id="sp-total">0</span>)</h3>
+              <p class="desc" style="margin-bottom:0">Ye wo users hain jinhone khud UPI payment ya Redeem Code se Pro Pass liya hai (View-Only).</p>
+            </div>
+            <button class="btn" style="padding:5px 10px;font-size:12px" onclick="loadFirebaseOverview()">Refresh</button>
+          </div>
+          <div class="row" style="margin:12px 0">
+            <button class="btn btn-primary" id="sp-tab-active" style="padding:6px 12px;font-size:12px" onclick="setSelfPaidTab('active')">Active (<span id="sp-active-cnt">0</span>)</button>
+            <button class="btn" id="sp-tab-finished" style="padding:6px 12px;font-size:12px" onclick="setSelfPaidTab('finished')">Finished (<span id="sp-fin-cnt">0</span>)</button>
+          </div>
+          <div id="sp-list" style="max-height:460px;overflow-y:auto">Loading...</div>
+        </div>
+      </div>
+
+      <!-- TAB 5: CONTENT, THEME & REPORTS -->
+      <div id="tab-content" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Festival Theme Switcher (App + Website)</h3>
+            <p class="desc">1-click theme badlein aur custom top offer strip App &amp; Website par live dikhayein.</p>
+            <div class="field">
+              <label>Active Theme</label>
+              <select id="theme-active">
+                <option value="default">Default (VerseStream Studio)</option>
+                <option value="christmas">Christmas Edition (Crimson &amp; Snow)</option>
+                <option value="newyear">New Year 2027 (Gold &amp; Midnight)</option>
+                <option value="diwali">Diwali Festival of Lights (Saffron Gold)</option>
+                <option value="holi">Holi Colors Edition (Magenta &amp; Cyan)</option>
+                <option value="eid">Eid Mubarak (Emerald &amp; Gold)</option>
+                <option value="republic">Republic / Independence Day (Tiranga)</option>
+                <option value="navratri">Navratri / Durga Puja (Vermilion &amp; Marigold)</option>
+                <option value="cricket">IPL / World Cup Cricket Mode (Stadium Blue)</option>
+                <option value="valentine">Valentine's Week (Rose &amp; Ruby)</option>
+                <option value="halloween">Halloween Edition (Pumpkin &amp; Violet)</option>
+              </select>
+            </div>
+            <div class="field"><label>Top Custom Banner Text (Optional)</label><input type="text" id="theme-banner" placeholder="e.g. Christmas Sale: Pro Pass ₹49 only!" /></div>
+            <button class="btn btn-primary" onclick="saveContentAndTheme()">Save Theme</button>
+          </div>
+
+          <div class="card">
+            <h3>In-App Notification Feed (Bell Inbox)</h3>
+            <p class="desc">Users ke Notification Bell aur Website Updates me multiple notices live dikhayein.</p>
+            <div id="notif-list" style="max-height:190px;overflow-y:auto;margin-bottom:10px"></div>
+            <div class="grid-2" style="gap:8px">
+              <input type="text" id="nf-title" placeholder="Notice Title" />
+              <input type="text" id="nf-tag" placeholder="Tag (Update / Offer / Alert)" />
+            </div>
+            <div class="field" style="margin-top:8px"><input type="text" id="nf-body" placeholder="Short message..." /></div>
+            <div class="row">
+              <button class="btn" onclick="addNotif()">Add Notice</button>
+              <button class="btn btn-primary" onclick="saveContentAndTheme()">Save Notices</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Home Spotlight / Trending Carousel</h3>
+            <p class="desc">App Home aur Website Featured section me custom trending posters/links live add karein.</p>
+            <div id="spot-list" style="max-height:220px;overflow-y:auto;margin-bottom:10px"></div>
+            <div class="grid-2" style="gap:8px">
+              <input type="text" id="sp-title" placeholder="Movie / Series Title" />
+              <input type="text" id="sp-badge" placeholder="Badge (Trending / 4K / New)" />
+            </div>
+            <div class="grid-2" style="gap:8px;margin-top:8px">
+              <input type="text" id="sp-img" placeholder="Poster Image URL (https://...)" />
+              <input type="text" id="sp-url" placeholder="Action URL or Provider Name" />
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" onclick="addSpotlight()">Add Spotlight</button>
+              <button class="btn btn-primary" onclick="saveContentAndTheme()">Save Spotlight</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Website APK Download Mirrors &amp; FAQs</h3>
+            <p class="desc">Website ke download mirror links aur custom FAQs live update karein.</p>
+            <div id="mirror-list" style="margin-bottom:10px"></div>
+            <div class="grid-2" style="gap:8px">
+              <input type="text" id="mr-label" placeholder="Mirror Label (e.g. Telegram Mirror)" />
+              <input type="text" id="mr-url" placeholder="https://..." />
+            </div>
+            <div class="row" style="margin-top:8px;margin-bottom:12px">
+              <button class="btn" onclick="addMirror()">Add Mirror</button>
+              <button class="btn btn-primary" onclick="saveContentAndTheme()">Save Mirrors</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <h3 style="margin-bottom:0">User Movie Requests &amp; Broken Link Reports (<span id="rep-count">0</span>)</h3>
+            <button class="btn" style="padding:5px 10px;font-size:12px" onclick="loadReports()">Refresh Reports</button>
+          </div>
+          <div id="reports-list">Click Refresh Reports to load from Firebase...</div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ANALYTICS -->
+      <div id="tab-analytics" class="panel">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:14px">
+            <div>
+              <h3 style="margin-bottom:2px">Live Firebase Analytics &amp; Revenue</h3>
+              <p class="desc" style="margin-bottom:0">Real-time counts directly from Firebase Firestore.</p>
+            </div>
+            <button class="btn btn-primary" onclick="loadAnalytics()">Refresh Analytics</button>
+          </div>
+          <div class="kpi-grid" id="analytics-grid">
+            <div class="kpi-card"><div class="kpi-lbl">Total Users</div><div class="kpi-val" id="an-users">-</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Active Pro Users</div><div class="kpi-val" id="an-pro">-</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Free Users</div><div class="kpi-val" id="an-free">-</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Redeemed / Total Codes</div><div class="kpi-val" id="an-codes">-</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Verified UTRs / Revenue</div><div class="kpi-val" id="an-rev">-</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">Open Reports</div><div class="kpi-val" id="an-rep">-</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6B: GROWTH & AUTOMATION -->
+      <div id="tab-growth" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Auto-Schedule Festival Themes</h3>
+              <span class="badge" id="st-badge-sched">OFF</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> Date ke hisaab se Christmas, Diwali, New Year theme khud-b-khud ON aur event ke baad Default ho jaayega.</p>
+            <div class="switch-row"><span>Enable Auto-Schedule by Date</span><input type="checkbox" class="toggle" id="ts-enabled" /></div>
+            <div id="ts-rules-list" style="margin-bottom:10px"></div>
+            <div class="grid-2" style="gap:8px">
+              <input type="text" id="ts-name" placeholder="Event Name (e.g. Holi 2027)" />
+              <select id="ts-theme">
+                <option value="christmas">Christmas</option>
+                <option value="newyear">New Year</option>
+                <option value="diwali">Diwali</option>
+                <option value="holi">Holi</option>
+                <option value="eid">Eid</option>
+                <option value="republic">Republic / Independence Day</option>
+                <option value="navratri">Navratri</option>
+                <option value="cricket">Cricket / IPL</option>
+                <option value="valentine">Valentine</option>
+                <option value="halloween">Halloween</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:8px;margin-top:8px">
+              <div class="field" style="margin-bottom:0"><label>Start Date</label><input type="date" id="ts-start" /></div>
+              <div class="field" style="margin-bottom:0"><label>End Date</label><input type="date" id="ts-end" /></div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" onclick="addThemeScheduleRule()">Add Rule</button>
+              <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Schedule</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Refer &amp; Earn Pro Days</h3>
+              <span class="badge" id="st-badge-ref">ON</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> User apne friend ko invite karega to dono ko free Pro Pass bonus days milenge.</p>
+            <div class="switch-row"><span>Enable Refer &amp; Earn System</span><input type="checkbox" class="toggle" id="ref-enabled" /></div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>Inviter Bonus (Days)</label><input type="number" id="ref-inviter" min="1" max="365" /></div>
+              <div class="field"><label>Friend Bonus (Days)</label><input type="number" id="ref-friend" min="1" max="365" /></div>
+            </div>
+            <div class="field"><label>Max Referrals Per User</label><input type="number" id="ref-max" min="1" max="500" /></div>
+            <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Referral Settings</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Cloud Watchlist &amp; History Sync</h3>
+              <span class="badge" id="st-badge-sync">ON</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> Phone change ya reinstall karne par bhi user ka Watchlist &amp; Continue-Watching Firebase me safe rahega.</p>
+            <div class="switch-row"><span>Enable Cloud Sync</span><input type="checkbox" class="toggle" id="cs-enabled" /></div>
+            <div class="switch-row"><span>Sync Watch History</span><input type="checkbox" class="toggle" id="cs-hist" /></div>
+            <div class="switch-row"><span>Sync Saved Watchlist</span><input type="checkbox" class="toggle" id="cs-watch" /></div>
+            <div class="field"><label>Auto-Sync Interval (Minutes)</label><input type="number" id="cs-interval" min="1" max="120" /></div>
+            <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Cloud Sync</button>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Geo / Country-Wise Rules (India vs Global)</h3>
+              <span class="badge" id="st-badge-geo">OFF</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> India aur International users ke liye alag Ad Cooldown aur Pro Pass pricing set karein.</p>
+            <div class="switch-row"><span>Enable Geo-Based Pricing &amp; Ads</span><input type="checkbox" class="toggle" id="geo-enabled" /></div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>India Price (₹ INR)</label><input type="number" id="geo-in-price" /></div>
+              <div class="field"><label>India Ad Cooldown (Min)</label><input type="number" step="0.5" id="geo-in-cd" /></div>
+            </div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field"><label>Global Price ($ USD)</label><input type="text" id="geo-intl-price" /></div>
+              <div class="field"><label>Global Ad Cooldown (Min)</label><input type="number" step="0.5" id="geo-intl-cd" /></div>
+            </div>
+            <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Geo Rules</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Player Branding / Watermark</h3>
+              <span class="badge" id="st-badge-wm">OFF</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> Video player ke corner me subtle VerseStream / Telegram watermark dikhata hai (screen recording branding ke liye).</p>
+            <div class="switch-row"><span>Show Watermark in Player</span><input type="checkbox" class="toggle" id="pb-enabled" /></div>
+            <div class="field"><label>Watermark Text</label><input type="text" id="pb-text" placeholder="VerseStream · @viewverseofficial" /></div>
+            <div class="grid-2" style="gap:10px">
+              <div class="field">
+                <label>Position</label>
+                <select id="pb-pos">
+                  <option value="top-right">Top Right</option>
+                  <option value="top-left">Top Left</option>
+                  <option value="bottom-right">Bottom Right</option>
+                </select>
+              </div>
+              <div class="field"><label>Opacity (0.1 - 1.0)</label><input type="number" step="0.05" min="0.1" max="1" id="pb-opacity" /></div>
+            </div>
+            <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Player Branding</button>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:6px">
+              <h3 style="margin-bottom:0">Deep-Link Movie Share Cards</h3>
+              <span class="badge" id="st-badge-dl">ON</span>
+            </div>
+            <p class="desc"><strong>Kya karta hai:</strong> User jab movie share karega to rich preview link banega jo click karne par seedha app me khulega.</p>
+            <div class="switch-row"><span>Enable Deep-Link Share Cards</span><input type="checkbox" class="toggle" id="dl-enabled" /></div>
+            <div class="field"><label>Share Base URL</label><input type="text" id="dl-url" placeholder="https://versestreamapp.com/watch/" /></div>
+            <div class="field"><label>Share Card Tagline</label><input type="text" id="dl-tag" placeholder="Watch in 4K Ad-Free on VerseStream App" /></div>
+            <button class="btn btn-primary" onclick="saveGrowthSettings()">Save Share Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: ANNOUNCEMENTS, SYSTEM & OTA UPDATE -->
+      <div id="tab-ota" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3>In-App Live Announcement Banner</h3>
+            <p class="desc">Show a live notice or festive offer popup inside the app without pushing a new APK.</p>
+            <div class="switch-row"><span>Announcement Enabled</span><input type="checkbox" class="toggle"
+                id="ann-enabled" /></div>
+            <div class="field"><label>Title</label><input type="text" id="ann-title" /></div>
+            <div class="field"><label>Message</label><textarea rows="3" id="ann-msg"></textarea></div>
+            <div class="field"><label>Button Label</label><input type="text" id="ann-cta" /></div>
+            <button class="btn btn-primary" onclick="saveAnnouncement()">Save Announcement</button>
+          </div>
+
+          <div class="card">
+            <h3>OTA App Update (update.json)</h3>
+            <p class="desc">Update live versionCode, forceUpdate, and changelog served to user apps.</p>
+            <div class="field"><label>Version Code</label><input type="number" id="ota-code" /></div>
+            <div class="field"><label>Version Name</label><input type="text" id="ota-name" /></div>
+            <div class="switch-row"><span>Force Update</span><input type="checkbox" class="toggle" id="ota-force" />
+            </div>
+            <div class="field"><label>Changelog</label><textarea rows="4" id="ota-log"></textarea></div>
+            <button class="btn btn-primary" onclick="saveOta()">Save update.json</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Maintenance Mode &amp; Feature Toggles</h3>
+            <p class="desc">App ke major features aur maintenance notice ko remotely control karein.</p>
+            <div class="switch-row"><span>Maintenance Mode (App Lock Notice)</span><input type="checkbox" class="toggle"
+                id="sys-maint-enabled" /></div>
+            <div class="field"><label>Maintenance Message</label><input type="text" id="sys-maint-msg" /></div>
+            <div class="switch-row"><span>Allow 1080p Ad Unlock (Free Users)</span><input type="checkbox" class="toggle"
+                id="feat-1080" /></div>
+            <div class="switch-row"><span>Enable TV QR Login</span><input type="checkbox" class="toggle" id="feat-tv" />
+            </div>
+            <div class="switch-row"><span>Show Games Repository</span><input type="checkbox" class="toggle"
+                id="feat-games" /></div>
+            <div class="switch-row"><span>Show Live Sports</span><input type="checkbox" class="toggle"
+                id="feat-sports" /></div>
+            <button class="btn btn-primary" onclick="saveSystemSettings()">Save System &amp; Features</button>
+          </div>
+
+          <div class="card">
+            <h3>Support Links &amp; Live Config JSON</h3>
+            <p class="desc">Telegram, Website aur Support Email update karein, aur live <code>/api/app-config</code>
+              preview dekhein.</p>
+            <div class="field"><label>Telegram Channel / Group URL</label><input type="text" id="sup-tg" /></div>
+            <div class="field"><label>Official Website URL</label><input type="text" id="sup-web" /></div>
+            <div class="field"><label>Support Email</label><input type="text" id="sup-email" /></div>
+            <div class="row" style="margin-bottom:12px">
+              <button class="btn btn-primary" onclick="saveSystemSettings()">Save Support Links</button>
+              <button class="btn btn-green" id="git-sync-btn" onclick="gitSyncNow()">Push Config to GitHub</button>
+              <a class="btn" href="/api/app-config" target="_blank">Open /api/app-config</a>
+            </div>
+            <textarea id="live-config-preview" rows="5" readonly
+              style="font-family:monospace;font-size:11.5px"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let adminKey = sessionStorage.getItem('vs_admin_key') || '';
+    let state = { config: null, ota: null, christmas: null };
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    async function api(url, method = 'GET', body = null) {
+      const opts = { method, headers: { 'X-Admin-Key': adminKey } };
+      if (body) {
+        opts.headers['Content-Type'] = 'application/json';
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      return res.json();
+    }
+
+    async function login() {
+      const pw = document.getElementById('admin-pass').value;
+      const err = document.getElementById('login-err');
+      err.style.display = 'none';
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw })
+      }).then(x => x.json());
+      if (r.ok) {
+        adminKey = pw;
+        sessionStorage.setItem('vs_admin_key', pw);
+        loadDashboard();
+      } else {
+        err.textContent = r.error || 'Incorrect password';
+        err.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('vs_admin_key');
+      adminKey = '';
+      document.getElementById('dash-view').style.display = 'none';
+      document.getElementById('logout-btn').style.display = 'none';
+      document.getElementById('login-view').style.display = 'block';
+    }
+
+    async function loadDashboard() {
+      const d = await api('/api/admin/dashboard');
+      if (!d.ok) { logout(); return; }
+      state = d;
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('dash-view').style.display = 'block';
+      document.getElementById('logout-btn').style.display = 'inline-flex';
+      renderAll();
+    }
+
+    function renderAll() {
+      const cfg = state.config;
+      document.getElementById('rp-mode').value = cfg.redeemPage.mode;
+      document.getElementById('rp-unlock').value = cfg.redeemPage.unlockAt;
+
+      const x = state.christmas;
+      document.getElementById('code-stats').textContent = `${x.available} Green · ${x.reserved || 0} Orange · ${x.redeemed ?? x.claimed} Red / ${x.total}`;
+      document.getElementById('admin-codes-grid').innerHTML = x.codes.map(c => {
+        const st = c.status || (c.claimed ? 'redeemed' : 'available');
+        const cls = st === 'redeemed' ? 'taken' : (st === 'reserved' ? 'reserved' : 'avail');
+        return `
+          <div class="code-mini ${cls}">
+            <span class="code-txt">${esc(c.code)}</span>
+            <div class="row" style="gap:5px">
+              ${st === 'reserved' ? `<button class="btn" style="padding:3px 7px;font-size:11px" onclick="resetCodes('${esc(c.code)}')">Release</button>` : (st === 'redeemed' ? '<span style="font-size:11px;font-weight:800">Redeemed</span>' : '<span style="font-size:11px;opacity:.85">Green</span>')}
+              <button class="btn btn-red" style="padding:3px 7px;font-size:11px" onclick="removeCode('${esc(c.code)}')">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('prov-default').value = cfg.providers.defaultHomeProvider;
+      renderProviders();
+      renderRepos();
+      if (!state.allRepoPluginsLoaded) loadAllReposPlugins(false);
+
+      document.getElementById('ad-enabled').checked = cfg.ads.adsEnabled;
+      document.getElementById('ad-1080').checked = cfg.ads.lock1080p;
+      document.getElementById('ad-4k').checked = cfg.ads.lock4kPro;
+      document.getElementById('ad-grace').value = cfg.ads.cardGraceMin;
+      document.getElementById('ad-cooldown').value = cfg.ads.cardCooldownMin;
+      document.getElementById('ad-midroll').value = cfg.ads.midRollMinutes;
+      document.getElementById('upi-id').value = cfg.upi.upiId;
+      document.getElementById('upi-price').value = cfg.upi.priceInr;
+
+      document.getElementById('ann-enabled').checked = cfg.announcement.enabled;
+      document.getElementById('ann-title').value = cfg.announcement.title;
+      document.getElementById('ann-msg').value = cfg.announcement.message;
+      document.getElementById('ann-cta').value = cfg.announcement.ctaText;
+
+      document.getElementById('ota-code').value = state.ota.versionCode || 99;
+      document.getElementById('ota-name').value = state.ota.versionName || '2.5';
+      document.getElementById('ota-force').checked = Boolean(state.ota.forceUpdate);
+      document.getElementById('ota-log').value = state.ota.changelog || '';
+
+      const maint = cfg.maintenance || {};
+      const sup = cfg.support || {};
+      const feat = cfg.features || {};
+      document.getElementById('sys-maint-enabled').checked = Boolean(maint.enabled);
+      document.getElementById('sys-maint-msg').value = maint.message || '';
+      document.getElementById('feat-1080').checked = feat.allow1080pAdUnlock !== false;
+      document.getElementById('feat-tv').checked = feat.enableTvLogin !== false;
+      document.getElementById('feat-games').checked = feat.showGamesRepo !== false;
+      document.getElementById('feat-sports').checked = feat.showLiveSports !== false;
+      document.getElementById('sup-tg').value = sup.telegramUrl || '';
+      document.getElementById('sup-web').value = sup.websiteUrl || '';
+      document.getElementById('sup-email').value = sup.supportEmail || '';
+      document.getElementById('live-config-preview').value = JSON.stringify(cfg, null, 2);
+
+      document.getElementById('kpi-prov').textContent = (cfg.providers.orderedProviders || []).filter(p => p.enabled).length;
+      document.getElementById('kpi-repos').textContent = (cfg.providers.extraRepos || []).length;
+      document.getElementById('kpi-codes').textContent = `${x.available} / ${x.total}`;
+      document.getElementById('kpi-ads').textContent = cfg.ads.adsEnabled ? (maint.enabled ? 'MAINT' : 'ON') : 'OFF';
+      document.getElementById('kpi-ver').textContent = 'v' + (state.ota.versionName || '2.5');
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderProviders() {
+      const list = state.config.providers.orderedProviders || [];
+      const countEl = document.getElementById('prov-count');
+      if (countEl) countEl.textContent = list.length;
+      document.getElementById('prov-list').innerHTML = list.map((p, i) => `
+        <div class="list-item">
+          <div class="row">
+            <input type="checkbox" class="toggle" ${p.enabled ? 'checked' : ''} onchange="state.config.providers.orderedProviders[${i}].enabled=this.checked" />
+            <div>
+              <strong>${i + 1}. ${esc(p.name)}</strong>
+              ${p.repoName ? `<span class="badge badge-green" style="margin-left:6px">${esc(p.repoName)}</span>` : ''}
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" style="padding:4px 9px" onclick="moveProv(${i}, -1)">Up</button>
+            <button class="btn" style="padding:4px 9px" onclick="moveProv(${i}, 1)">Down</button>
+            <button class="btn btn-red" style="padding:4px 9px" onclick="removeProv(${i})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function moveProv(i, dir) {
+      const arr = state.config.providers.orderedProviders;
+      const ni = i + dir;
+      if (ni < 0 || ni >= arr.length) return;
+      [arr[i], arr[ni]] = [arr[ni], arr[i]];
+      renderProviders();
+    }
+    function removeProv(i) {
+      state.config.providers.orderedProviders.splice(i, 1);
+      renderProviders();
+      if (state.repoBrowser) renderRepoBrowser();
+    }
+    function addProvider() {
+      const n = document.getElementById('new-prov-name').value.trim();
+      if (!n) return;
+      state.config.providers.orderedProviders.push({ name: n, internalName: n, enabled: true });
+      document.getElementById('new-prov-name').value = '';
+      renderProviders();
+    }
+
+    function renderRepos() {
+      const repos = state.config.providers.extraRepos || [];
+      document.getElementById('repo-list').innerHTML = repos.length ? repos.map((r, i) => `
+        <div class="list-item">
+          <div style="min-width:0;flex:1">
+            <div class="row">
+              <strong>${esc(r.name)}</strong>
+              ${r.builtIn ? '<span class="badge badge-amber">App Built-In</span>' : '<span class="badge badge-green">Custom</span>'}
+            </div>
+            <div style="font-size:11px;color:var(--muted);word-break:break-all;margin-top:2px">${esc(r.url)}</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" style="padding:5px 10px" onclick="inspectRepo(${i})">Load Plugins</button>
+            <button class="btn btn-red" style="padding:5px 9px" onclick="state.config.providers.extraRepos.splice(${i},1);renderRepos()">Remove</button>
+          </div>
+        </div>
+      `).join('') : '<p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">No repos added yet.</p>';
+    }
+    function addRepo() {
+      const name = document.getElementById('new-repo-name').value.trim();
+      const url = document.getElementById('new-repo-url').value.trim();
+      if (!name || !url) return;
+      state.config.providers.extraRepos.push({ name, url, enabled: true });
+      document.getElementById('new-repo-name').value = '';
+      document.getElementById('new-repo-url').value = '';
+      renderRepos();
+    }
+
+    async function loadAllReposPlugins(force = false) {
+      const repos = (state.config.providers && state.config.providers.extraRepos) || [];
+      if (!repos.length) return;
+      if (state.allRepoPluginsLoaded && !force) { renderRepoBrowser(); return; }
+      document.getElementById('rb-title').textContent = 'Loading All Repository Providers...';
+      document.getElementById('rb-desc').textContent = `Fetching plugins from ${repos.length} repositories...`;
+      document.getElementById('rb-list').innerHTML = '<p style="color:var(--muted)">Loading plugins from all repositories...</p>';
+
+      const results = await Promise.all(repos.map(async (repo) => {
+        try {
+          const r = await api('/api/admin/repo-inspect?url=' + encodeURIComponent(repo.url));
+          if (!r.ok) return { repoName: repo.name, repoUrl: repo.url, plugins: [], error: r.error };
+          const plugins = (r.plugins || []).map((pl) => ({ ...pl, repoName: repo.name, repoUrl: repo.url }));
+          return { repoName: repo.name, repoUrl: repo.url, plugins };
+        } catch (e) {
+          return { repoName: repo.name, repoUrl: repo.url, plugins: [], error: e.message };
+        }
+      }));
+
+      const allPlugins = results.flatMap((x) => x.plugins);
+      state.repoBrowser = {
+        activeFilter: state.repoBrowser ? (state.repoBrowser.activeFilter || 'ALL') : 'ALL',
+        byRepo: results,
+        plugins: allPlugins,
+      };
+      state.allRepoPluginsLoaded = true;
+      renderRepoBrowser();
+    }
+
+    async function inspectRepo(index) {
+      const repo = (state.config.providers.extraRepos || [])[index];
+      if (!repo) return;
+      if (!state.allRepoPluginsLoaded) await loadAllReposPlugins(false);
+      if (state.repoBrowser) {
+        state.repoBrowser.activeFilter = repo.name;
+        renderRepoBrowser();
+      }
+      document.getElementById('repo-browser-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setRepoFilter(name) {
+      if (!state.repoBrowser) return;
+      state.repoBrowser.activeFilter = name;
+      renderRepoBrowser();
+    }
+
+    function renderRepoBrowser() {
+      const rb = state.repoBrowser;
+      if (!rb) return;
+      const activeFilter = rb.activeFilter || 'ALL';
+      const q = (document.getElementById('rb-search').value || '').trim().toLowerCase();
+      const installedKeys = new Set(
+        (state.config.providers.orderedProviders || []).map((p) => String(p.internalName || p.name || '').trim().toLowerCase())
+      );
+
+      const tabsEl = document.getElementById('rb-tabs');
+      if (tabsEl && rb.byRepo) {
+        tabsEl.innerHTML = [
+          `<button class="btn ${activeFilter === 'ALL' ? 'btn-primary' : ''}" style="padding:6px 12px;font-size:12px" onclick="setRepoFilter('ALL')">All Repos (${rb.plugins.length})</button>`,
+          ...rb.byRepo.map((r) => `<button class="btn ${activeFilter === r.repoName ? 'btn-primary' : ''}" style="padding:6px 12px;font-size:12px" onclick="setRepoFilter('${esc(r.repoName)}')">${esc(r.repoName)} (${r.plugins.length})</button>`)
+        ].join('');
+      }
+
+      document.getElementById('rb-title').textContent = activeFilter === 'ALL'
+        ? `All Repository Providers (${rb.plugins.length} total)`
+        : `${activeFilter} Providers (${rb.plugins.filter(p => p.repoName === activeFilter).length})`;
+      document.getElementById('rb-desc').textContent = 'Download/Add any provider to your app or Remove it anytime.';
+
+      const filtered = rb.plugins.filter((pl) => {
+        if (activeFilter !== 'ALL' && pl.repoName !== activeFilter) return false;
+        if (!q) return true;
+        return (pl.name + ' ' + pl.internalName + ' ' + pl.repoName + ' ' + pl.language + ' ' + (pl.tvTypes || []).join(' ')).toLowerCase().includes(q);
+      });
+      document.getElementById('rb-list').innerHTML = filtered.length ? filtered.map((pl) => {
+        const key = String(pl.internalName || pl.name || '').trim().toLowerCase();
+        const isInstalled = installedKeys.has(key);
+        const origIdx = rb.plugins.indexOf(pl);
+        return `
+          <div class="plugin-card ${isInstalled ? 'active' : ''}">
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong style="font-size:14.5px;font-weight:800;color:var(--ink)">${esc(pl.name)}</strong>
+                <span class="badge ${isInstalled ? 'badge-green' : 'badge-amber'}">${isInstalled ? 'Active' : 'Available'}</span>
+              </div>
+              <div style="font-size:11.5px;font-weight:600;color:var(--muted);margin-top:4px">
+                Repo: <strong style="color:var(--ink-secondary)">${esc(pl.repoName)}</strong> · Lang: ${esc(pl.language || 'en')} · v${esc(pl.version || 1)}
+              </div>
+              <div style="font-size:11px;font-weight:600;color:var(--muted);margin-top:2px">
+                ${esc((pl.tvTypes || []).slice(0, 4).join(', ') || 'General')}
+              </div>
+              ${pl.description ? `<div class="plugin-desc">${esc(pl.description.slice(0, 110))}</div>` : ''}
+            </div>
+            <div class="row" style="justify-content:space-between;margin-top:4px">
+              ${isInstalled
+            ? `<button class="btn btn-red" style="width:100%" onclick="toggleRepoPlugin(${origIdx}, 'remove')">Remove from App</button>`
+            : `<button class="btn btn-green" style="width:100%" onclick="toggleRepoPlugin(${origIdx}, 'add')">Download / Add to App</button>`
+          }
+            </div>
+          </div>
+        `;
+      }).join('') : '<p style="color:var(--muted)">No matching plugins in this repository.</p>';
+    }
+
+    async function toggleRepoPlugin(idx, action) {
+      const rb = state.repoBrowser;
+      const pl = rb && rb.plugins[idx];
+      if (!pl) return;
+      const r = await api('/api/admin/repo-plugin-toggle', 'POST', {
+        action,
+        plugin: {
+          name: pl.name,
+          internalName: pl.internalName,
+          url: pl.url,
+          repoName: pl.repoName,
+          repoUrl: pl.repoUrl,
+          tvTypes: pl.tvTypes,
+          language: pl.language,
+        },
+      });
+      if (r.ok) {
+        state.config = r.config;
+        renderProviders();
+        renderRepoBrowser();
+        toast(action === 'add' ? `${pl.name} added to app` : `${pl.name} removed from app`);
+      } else {
+        toast(r.error || 'Action failed');
+      }
+    }
+
+    async function saveRedeemSettings() {
+      const r = await api('/api/admin/config', 'POST', {
+        redeemPage: {
+          mode: document.getElementById('rp-mode').value,
+          unlockAt: document.getElementById('rp-unlock').value.trim(),
+        }
+      });
+      if (r.ok) { state.config = r.config; toast('Redeem page settings saved'); }
+    }
+    async function quickSetMode(mode) {
+      document.getElementById('rp-mode').value = mode;
+      await saveRedeemSettings();
+    }
+    async function resetCodes(code = null) {
+      const r = await api('/api/admin/codes/reset', 'POST', code ? { code } : {});
+      if (r.ok) { state.christmas = r.christmas; renderAll(); toast(code ? `Reset ${code}` : 'All codes reset to Green'); }
+    }
+    function syncManualDateToDays() {
+      const dateStr = document.getElementById('new-code-date').value;
+      if (!dateStr) return;
+      const endMs = new Date(`${dateStr}T23:59:59+05:30`).getTime();
+      if (!Number.isNaN(endMs)) {
+        const diffDays = Math.max(1, Math.min(3650, Math.ceil((endMs - Date.now()) / 86400000)));
+        document.getElementById('new-code-days').value = diffDays;
+      }
+    }
+
+    async function addNewCode() {
+      const code = document.getElementById('new-code-input').value.trim();
+      const validUntil = document.getElementById('new-code-date').value || '';
+      const days = parseInt(document.getElementById('new-code-days').value, 10) || 30;
+      const r = await api('/api/admin/codes/add', 'POST', { code, days, validUntil });
+      if (r.ok) {
+        state.christmas = r.christmas;
+        document.getElementById('new-code-input').value = '';
+        renderAll();
+        toast(r.firestoreSynced ? `Added ${r.code} (${r.days}d) & Synced to Firebase!` : `Added ${r.code} (Firebase: ${r.firebaseError || 'not synced'})`);
+      }
+      else toast(r.error || 'Failed to add code');
+    }
+
+    async function removeCode(code) {
+      const r = await api('/api/admin/codes/remove', 'POST', { code });
+      if (r.ok) {
+        state.christmas = r.christmas;
+        renderAll();
+        toast(r.firestoreDeleted ? `Removed ${code} from Firebase & Website!` : `Removed ${code} from Website (Firebase: ${r.firebaseError || 'error'})`);
+      } else {
+        toast(r.error || 'Failed to remove code');
+      }
+    }
+
+    function autoFillPrefix() {
+      const fest = document.getElementById('gen-festival').value || '';
+      const p = fest.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      document.getElementById('gen-prefix').value = p;
+    }
+
+    async function generateFestivalCodes() {
+      const festival = document.getElementById('gen-festival').value.trim() || 'Festival';
+      const prefix = document.getElementById('gen-prefix').value.trim();
+      const count = parseInt(document.getElementById('gen-count').value, 10) || 10;
+      const days = parseInt(document.getElementById('gen-days').value, 10) || 30;
+      const addToWebList = document.getElementById('gen-web-add').checked;
+      const replaceWebList = document.getElementById('gen-web-replace').checked;
+
+      const btn = document.getElementById('gen-btn');
+      const statusEl = document.getElementById('gen-status');
+      btn.disabled = true;
+      btn.textContent = 'Generating & Syncing...';
+      statusEl.textContent = 'Syncing codes to Firebase Firestore...';
+
+      try {
+        const r = await api('/api/admin/codes/generate', 'POST', {
+          festival,
+          prefix,
+          count,
+          days,
+          addToWebList,
+          replaceWebList,
+        });
+        if (!r.ok) {
+          statusEl.textContent = r.error || 'Generation failed';
+          toast(r.error || 'Generation failed');
+          return;
+        }
+        if (r.christmas) {
+          state.christmas = r.christmas;
+          renderAll();
+        }
+        const outEl = document.getElementById('gen-output');
+        outEl.value = (r.codes || []).join('\n');
+        outEl.style.display = 'block';
+        document.getElementById('gen-copy-btn').style.display = 'inline-flex';
+        statusEl.innerHTML = `<span class="badge badge-green">Firebase Synced: ${r.firestoreSynced}/${r.count}</span> (${r.days} days · ${esc(r.festival)})${r.firebaseError ? ' · ' + esc(r.firebaseError) : ''}`;
+        toast(`Generated ${r.count} codes & synced ${r.firestoreSynced} to Firebase!`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate & Sync to Firebase';
+      }
+    }
+
+    function copyGeneratedCodes() {
+      const txt = document.getElementById('gen-output').value;
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => toast('All generated codes copied!'));
+    }
+    async function saveProviders() {
+      state.config.providers.defaultHomeProvider = document.getElementById('prov-default').value.trim();
+      const r = await api('/api/admin/config', 'POST', { providers: state.config.providers });
+      if (r.ok) { state.config = r.config; toast('Providers & Repos saved'); }
+    }
+    async function saveAdsAndUpi() {
+      const r = await api('/api/admin/config', 'POST', {
+        ads: {
+          adsEnabled: document.getElementById('ad-enabled').checked,
+          lock1080p: document.getElementById('ad-1080').checked,
+          lock4kPro: document.getElementById('ad-4k').checked,
+          cardGraceMin: Number(document.getElementById('ad-grace').value),
+          cardCooldownMin: Number(document.getElementById('ad-cooldown').value),
+          midRollMinutes: Number(document.getElementById('ad-midroll').value),
+        },
+        upi: {
+          upiId: document.getElementById('upi-id').value.trim(),
+          priceInr: Number(document.getElementById('upi-price').value),
+        }
+      });
+      if (r.ok) { state.config = r.config; toast('Ads & UPI settings saved'); }
+    }
+    async function saveAnnouncement() {
+      const r = await api('/api/admin/config', 'POST', {
+        announcement: {
+          enabled: document.getElementById('ann-enabled').checked,
+          title: document.getElementById('ann-title').value.trim(),
+          message: document.getElementById('ann-msg').value.trim(),
+          ctaText: document.getElementById('ann-cta').value.trim(),
+        }
+      });
+      if (r.ok) { state.config = r.config; toast('Announcement saved'); }
+    }
+    async function saveOta() {
+      const r = await api('/api/admin/ota', 'POST', {
+        versionCode: Number(document.getElementById('ota-code').value),
+        versionName: document.getElementById('ota-name').value.trim(),
+        forceUpdate: document.getElementById('ota-force').checked,
+        changelog: document.getElementById('ota-log').value,
+      });
+      if (r.ok) { state.ota = r.ota; renderAll(); toast('update.json saved'); }
+    }
+
+    async function saveSystemSettings() {
+      const r = await api('/api/admin/config', 'POST', {
+        maintenance: {
+          enabled: document.getElementById('sys-maint-enabled').checked,
+          message: document.getElementById('sys-maint-msg').value.trim(),
+        },
+        features: {
+          allow1080pAdUnlock: document.getElementById('feat-1080').checked,
+          enableTvLogin: document.getElementById('feat-tv').checked,
+          showGamesRepo: document.getElementById('feat-games').checked,
+          showLiveSports: document.getElementById('feat-sports').checked,
+        },
+        support: {
+          telegramUrl: document.getElementById('sup-tg').value.trim(),
+          websiteUrl: document.getElementById('sup-web').value.trim(),
+          supportEmail: document.getElementById('sup-email').value.trim(),
+        }
+      });
+      if (r.ok) { state.config = r.config; renderAll(); toast('System & Support settings saved'); }
+    }
+
+    let fbData = { adminGrants: [], selfPaidUsers: [], utrs: [] };
+    let agFilter = 'active';
+    let spFilter = 'active';
+
+    function setAdminGrantTab(mode) {
+      agFilter = mode;
+      document.getElementById('ag-tab-active').className = 'btn ' + (mode === 'active' ? 'btn-primary' : '');
+      document.getElementById('ag-tab-finished').className = 'btn ' + (mode === 'finished' ? 'btn-primary' : '');
+      renderAdminGrants();
+    }
+
+    function setSelfPaidTab(mode) {
+      spFilter = mode;
+      document.getElementById('sp-tab-active').className = 'btn ' + (mode === 'active' ? 'btn-primary' : '');
+      document.getElementById('sp-tab-finished').className = 'btn ' + (mode === 'finished' ? 'btn-primary' : '');
+      renderSelfPaidUsers();
+    }
+
+    function renderAdminGrants() {
+      const list = fbData.adminGrants || [];
+      const activeList = list.filter(g => g.activeNow);
+      const finList = list.filter(g => !g.activeNow);
+      document.getElementById('ag-total').textContent = list.length;
+      document.getElementById('ag-active-cnt').textContent = activeList.length;
+      document.getElementById('ag-fin-cnt').textContent = finList.length;
+
+      const shown = agFilter === 'active' ? activeList : finList;
+      document.getElementById('ag-list').innerHTML = shown.length ? shown.map(g => {
+        const exp = g.expiryDateMs ? new Date(g.expiryDateMs).toLocaleDateString('en-IN') : 'Deactivated';
+        return `
+          <div class="list-item">
+            <div style="min-width:0;flex:1">
+              <div class="row">
+                <strong>${esc(g.email)}</strong>
+                <span class="badge ${g.activeNow ? 'badge-green' : 'badge-amber'}">${g.activeNow ? `Active · ${g.daysRemaining}d left` : 'Finished'}</span>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">
+                Exp: ${esc(exp)} · Plan: ${g.days || 30}d ${g.note ? '· ' + esc(g.note) : ''}
+              </div>
+            </div>
+            <div class="row">
+              ${g.activeNow
+                ? `<button class="btn btn-red" style="padding:4px 9px;font-size:11.5px" onclick="quickGmailPro('${esc(g.email)}','deactivate',${g.days || 30})">Deactivate (OFF)</button>`
+                : `<button class="btn btn-green" style="padding:4px 9px;font-size:11.5px" onclick="quickGmailPro('${esc(g.email)}','grant',${g.days || 30})">Reactivate (${g.days || 30}d ON)</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('') : `<p style="color:var(--muted)">No ${agFilter} admin-added Gmail grants.</p>`;
+    }
+
+    function renderSelfPaidUsers() {
+      const list = fbData.selfPaidUsers || [];
+      const activeList = list.filter(u => u.activeNow);
+      const finList = list.filter(u => !u.activeNow);
+      document.getElementById('sp-total').textContent = list.length;
+      document.getElementById('sp-active-cnt').textContent = activeList.length;
+      document.getElementById('sp-fin-cnt').textContent = finList.length;
+
+      const shown = spFilter === 'active' ? activeList : finList;
+      document.getElementById('sp-list').innerHTML = shown.length ? shown.map(u => {
+        const exp = u.expiryDateMs ? new Date(u.expiryDateMs).toLocaleDateString('en-IN') : 'None';
+        return `
+          <div class="list-item">
+            <div style="min-width:0;flex:1">
+              <div class="row">
+                <strong>${esc(u.email || u.uid)}</strong>
+                <span class="badge ${u.activeNow ? 'badge-green' : 'badge-amber'}">${u.activeNow ? `Active · ${u.daysRemaining}d left` : 'Finished'}</span>
+              </div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px">
+                Exp: ${esc(exp)} · Ref: ${esc(u.paymentId || 'N/A')} · UID: ${esc(u.uid)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p style="color:var(--muted)">No ${spFilter} self-paid users.</p>`;
+    }
+
+    async function loadFirebaseOverview() {
+      const agEl = document.getElementById('ag-list');
+      const spEl = document.getElementById('sp-list');
+      const rEl = document.getElementById('fb-utrs-list');
+      if (agEl) agEl.innerHTML = '<p style="color:var(--muted)">Loading...</p>';
+      if (spEl) spEl.innerHTML = '<p style="color:var(--muted)">Loading...</p>';
+      if (rEl) rEl.innerHTML = '<p style="color:var(--muted)">Loading...</p>';
+      const res = await api('/api/admin/firebase-overview');
+      if (!res.ok) {
+        if (agEl) agEl.innerHTML = `<p style="color:var(--red)">${esc(res.error || 'Failed to load')}</p>`;
+        if (spEl) spEl.innerHTML = `<p style="color:var(--red)">${esc(res.error || 'Failed to load')}</p>`;
+        if (rEl) rEl.innerHTML = `<p style="color:var(--red)">${esc(res.error || 'Failed to load')}</p>`;
+        return;
+      }
+      fbData = res;
+      renderAdminGrants();
+      renderSelfPaidUsers();
+      document.getElementById('fb-utrs-count').textContent = (res.utrs || []).length;
+      rEl.innerHTML = (res.utrs || []).length ? res.utrs.map(x => `
+        <div class="list-item">
+          <div>
+            <strong>${esc(x.utr)}</strong>
+            <span style="font-size:12px;color:var(--muted);margin-left:6px">₹${x.amount}</span>
+          </div>
+          <span class="badge ${x.used ? 'badge-amber' : 'badge-green'}">${x.used ? 'Used' : 'Available'}</span>
+        </div>
+      `).join('') : '<p style="color:var(--muted)">No UTRs found in Firestore.</p>';
+    }
+
+    async function quickGmailPro(email, action, days) {
+      const r = await api('/api/admin/gmail-pro', 'POST', { email, action, days });
+      if (r.ok) {
+        toast(action === 'grant' ? `${email} Pro Activated (${days}d)!` : `${email} Pro Deactivated!`);
+        loadFirebaseOverview();
+      } else toast(r.error || 'Action failed');
+    }
+
+    async function grantGmailPro(action) {
+      const email = document.getElementById('gm-email').value.trim();
+      const days = parseInt(document.getElementById('gm-days').value, 10) || 30;
+      const note = document.getElementById('gm-note').value.trim();
+      const r = await api('/api/admin/gmail-pro', 'POST', { email, action, days, note });
+      if (r.ok) {
+        document.getElementById('gm-email').value = '';
+        document.getElementById('gm-note').value = '';
+        toast(action === 'grant' ? `Activated Pro for ${r.email} (${days}d)!` : `Deactivated Pro for ${r.email}!`);
+        loadFirebaseOverview();
+      } else toast(r.error || 'Action failed');
+    }
+
+    async function addManualUtr() {
+      const utr = document.getElementById('utr-num').value.trim();
+      const amount = parseInt(document.getElementById('utr-amt').value, 10) || 99;
+      const r = await api('/api/admin/utr-add', 'POST', { utr, amount });
+      if (r.ok) { document.getElementById('utr-num').value = ''; toast(`UTR ${r.utr} verified in Firebase!`); loadFirebaseOverview(); }
+      else toast(r.error || 'Failed to verify UTR');
+    }
+
+    function renderExtras() {
+      const cfg = state.config;
+      const plans = (cfg.plans && cfg.plans.items) || [];
+      document.getElementById('plan-flash-on').checked = Boolean(cfg.plans && cfg.plans.flashSaleEnabled);
+      document.getElementById('plan-flash-lbl').value = (cfg.plans && cfg.plans.flashSaleLabel) || '';
+      document.getElementById('plan-flash-end').value = (cfg.plans && cfg.plans.flashSaleEndsAt) || '';
+      document.getElementById('plans-list').innerHTML = plans.map((p, i) => `
+        <div class="list-item">
+          <div><strong>${esc(p.name)}</strong> · ${p.days}d · ₹${p.priceInr}</div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.plans.items.splice(${i},1);renderExtras()">Del</button>
+        </div>
+      `).join('');
+
+      const ovs = cfg.domainOverrides || [];
+      document.getElementById('override-list').innerHTML = ovs.length ? ovs.map((o, i) => `
+        <div class="list-item">
+          <div><strong>${esc(o.providerName)}</strong> → <span style="font-size:12px;color:var(--muted)">${esc(o.mirrorUrl)}</span></div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.domainOverrides.splice(${i},1);renderExtras()">Del</button>
+        </div>
+      `).join('') : '<p style="font-size:12px;color:var(--muted)">No domain overrides added.</p>';
+
+      const th = cfg.theme || {};
+      document.getElementById('theme-active').value = th.activeTheme || 'default';
+      document.getElementById('theme-banner').value = th.customBannerText || '';
+
+      const nfs = cfg.notifications || [];
+      document.getElementById('notif-list').innerHTML = nfs.map((n, i) => `
+        <div class="list-item">
+          <div><strong>${esc(n.title)}</strong> <span class="badge badge-amber">${esc(n.tag || 'Info')}</span><div style="font-size:11.5px;color:var(--muted)">${esc(n.body)}</div></div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.notifications.splice(${i},1);renderExtras()">Del</button>
+        </div>
+      `).join('');
+
+      const sps = cfg.spotlight || [];
+      document.getElementById('spot-list').innerHTML = sps.length ? sps.map((s, i) => `
+        <div class="list-item">
+          <div><strong>${esc(s.title)}</strong> <span class="badge badge-green">${esc(s.badge || 'Featured')}</span></div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.spotlight.splice(${i},1);renderExtras()">Del</button>
+        </div>
+      `).join('') : '<p style="font-size:12px;color:var(--muted)">No spotlight items yet.</p>';
+
+      const mrs = (cfg.siteContent && cfg.siteContent.downloadMirrors) || [];
+      document.getElementById('mirror-list').innerHTML = mrs.map((m, i) => `
+        <div class="list-item">
+          <div style="min-width:0;flex:1"><strong>${esc(m.label)}</strong><div style="font-size:11px;color:var(--muted);word-break:break-all">${esc(m.url)}</div></div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.siteContent.downloadMirrors.splice(${i},1);renderExtras()">Del</button>
+        </div>
+      `).join('');
+    }
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      renderExtras();
+    };
+
+    function addPlan() {
+      const name = document.getElementById('new-plan-name').value.trim();
+      const days = parseInt(document.getElementById('new-plan-days').value, 10) || 30;
+      const priceInr = parseInt(document.getElementById('new-plan-price').value, 10) || 99;
+      if (!name) return;
+      if (!state.config.plans) state.config.plans = { items: [] };
+      state.config.plans.items.push({ id: 'plan_' + Date.now(), name, days, priceInr, tag: 'Pro', enabled: true });
+      document.getElementById('new-plan-name').value = '';
+      renderExtras();
+    }
+
+    function addOverride() {
+      const providerName = document.getElementById('ov-prov').value.trim();
+      const mirrorUrl = document.getElementById('ov-url').value.trim();
+      if (!providerName || !mirrorUrl) return;
+      if (!state.config.domainOverrides) state.config.domainOverrides = [];
+      state.config.domainOverrides.push({ providerName, mirrorUrl, enabled: true });
+      document.getElementById('ov-prov').value = '';
+      document.getElementById('ov-url').value = '';
+      renderExtras();
+    }
+
+    async function saveOverrides() {
+      const r = await api('/api/admin/config', 'POST', { domainOverrides: state.config.domainOverrides || [] });
+      if (r.ok) { state.config = r.config; renderAll(); toast('Domain overrides saved'); }
+    }
+
+    function addNotif() {
+      const title = document.getElementById('nf-title').value.trim();
+      const tag = document.getElementById('nf-tag').value.trim() || 'Update';
+      const body = document.getElementById('nf-body').value.trim();
+      if (!title || !body) return;
+      if (!state.config.notifications) state.config.notifications = [];
+      state.config.notifications.unshift({ id: 'nf_' + Date.now(), title, tag, body, createdAt: Date.now() });
+      document.getElementById('nf-title').value = '';
+      document.getElementById('nf-body').value = '';
+      renderExtras();
+    }
+
+    function addSpotlight() {
+      const title = document.getElementById('sp-title').value.trim();
+      const badge = document.getElementById('sp-badge').value.trim() || 'Featured';
+      const imageUrl = document.getElementById('sp-img').value.trim();
+      const actionUrl = document.getElementById('sp-url').value.trim();
+      if (!title) return;
+      if (!state.config.spotlight) state.config.spotlight = [];
+      state.config.spotlight.push({ id: 'sp_' + Date.now(), title, badge, imageUrl, actionUrl, enabled: true });
+      document.getElementById('sp-title').value = '';
+      document.getElementById('sp-img').value = '';
+      document.getElementById('sp-url').value = '';
+      renderExtras();
+    }
+
+    function addMirror() {
+      const label = document.getElementById('mr-label').value.trim();
+      const url = document.getElementById('mr-url').value.trim();
+      if (!label || !url) return;
+      if (!state.config.siteContent) state.config.siteContent = { downloadMirrors: [], faqs: [] };
+      state.config.siteContent.downloadMirrors.push({ label, url });
+      document.getElementById('mr-label').value = '';
+      document.getElementById('mr-url').value = '';
+      renderExtras();
+    }
+
+    async function saveContentAndTheme() {
+      const r = await api('/api/admin/config', 'POST', {
+        theme: {
+          activeTheme: document.getElementById('theme-active').value,
+          customBannerText: document.getElementById('theme-banner').value.trim(),
+        },
+        notifications: state.config.notifications || [],
+        spotlight: state.config.spotlight || [],
+        siteContent: state.config.siteContent || { downloadMirrors: [], faqs: [] },
+      });
+      if (r.ok) { state.config = r.config; renderAll(); toast('Content, Theme & Mirrors saved & synced to Firebase!'); }
+    }
+
+    const _origSaveAdsAndUpi = saveAdsAndUpi;
+    saveAdsAndUpi = async function() {
+      if (!state.config.plans) state.config.plans = { items: [] };
+      state.config.plans.flashSaleEnabled = document.getElementById('plan-flash-on').checked;
+      state.config.plans.flashSaleLabel = document.getElementById('plan-flash-lbl').value.trim();
+      state.config.plans.flashSaleEndsAt = document.getElementById('plan-flash-end').value.trim();
+      await api('/api/admin/config', 'POST', { plans: state.config.plans });
+      await _origSaveAdsAndUpi();
+    };
+
+    async function loadReports() {
+      const el = document.getElementById('reports-list');
+      el.innerHTML = '<p style="color:var(--muted)">Loading reports...</p>';
+      const r = await api('/api/admin/reports');
+      if (!r.ok) { el.innerHTML = `<p style="color:var(--red)">${esc(r.error)}</p>`; return; }
+      document.getElementById('rep-count').textContent = (r.reports || []).length;
+      el.innerHTML = (r.reports || []).length ? r.reports.map(x => `
+        <div class="list-item">
+          <div>
+            <strong>${esc(x.title)}</strong> <span class="badge ${x.resolved ? 'badge-green' : 'badge-amber'}">${x.resolved ? 'Resolved' : esc(x.type)}</span>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(x.details)} ${x.contact ? '· Contact: ' + esc(x.contact) : ''}</div>
+          </div>
+          <button class="btn ${x.resolved ? '' : 'btn-green'}" style="padding:4px 9px;font-size:11.5px" onclick="toggleReport('${esc(x.id)}', ${!x.resolved})">${x.resolved ? 'Reopen' : 'Mark Resolved'}</button>
+        </div>
+      `).join('') : '<p style="color:var(--muted)">No movie requests or reports yet.</p>';
+    }
+
+    async function toggleReport(id, resolved) {
+      const r = await api('/api/admin/reports/resolve', 'POST', { id, resolved });
+      if (r.ok) { toast(resolved ? 'Marked resolved' : 'Reopened'); loadReports(); }
+    }
+
+    async function loadAnalytics() {
+      const r = await api('/api/admin/analytics');
+      if (!r.ok) { toast(r.error || 'Failed to load analytics'); return; }
+      const a = r.analytics;
+      document.getElementById('an-users').textContent = a.totalUsers;
+      document.getElementById('an-pro').textContent = a.activeProUsers;
+      document.getElementById('an-free').textContent = a.freeUsers;
+      document.getElementById('an-codes').textContent = `${a.redeemedCodes} / ${a.totalCodes}`;
+      document.getElementById('an-rev').textContent = `${a.totalUtrs} (₹${a.totalRevenueInr})`;
+      document.getElementById('an-rep').textContent = a.openReports;
+    }
+
+    async function gitSyncNow() {
+      const btn = document.getElementById('git-sync-btn');
+      btn.disabled = true;
+      btn.textContent = 'Pushing...';
+      try {
+        const r = await api('/api/admin/git-sync', 'POST', {});
+        toast(r.ok ? 'Config pushed to GitHub!' : (r.error || 'Git push failed'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Push Config to GitHub';
+      }
+    }
+
+    function setBadge(id, on) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'badge ' + (on ? 'badge-green' : 'badge-amber');
+      el.textContent = on ? 'ACTIVE' : 'OFF';
+    }
+
+    function renderGrowth() {
+      const cfg = state.config || {};
+      const ts = cfg.themeSchedule || {};
+      document.getElementById('ts-enabled').checked = Boolean(ts.enabled);
+      setBadge('st-badge-sched', Boolean(ts.enabled));
+      const rules = ts.rules || [];
+      document.getElementById('ts-rules-list').innerHTML = rules.length ? rules.map((r, i) => `
+        <div class="list-item">
+          <div><strong>${esc(r.name)}</strong> <span class="badge badge-amber">${esc(r.theme)}</span><div style="font-size:11px;color:var(--muted)">${esc(r.startDate)} → ${esc(r.endDate)}</div></div>
+          <button class="btn btn-red" style="padding:3px 8px;font-size:11px" onclick="state.config.themeSchedule.rules.splice(${i},1);renderGrowth()">Del</button>
+        </div>
+      `).join('') : '<p style="font-size:12px;color:var(--muted)">No scheduled festival rules yet.</p>';
+
+      const ref = cfg.referral || {};
+      document.getElementById('ref-enabled').checked = ref.enabled !== false;
+      document.getElementById('ref-inviter').value = ref.inviterBonusDays ?? 5;
+      document.getElementById('ref-friend').value = ref.friendBonusDays ?? 3;
+      document.getElementById('ref-max').value = ref.maxReferralsPerUser ?? 20;
+      setBadge('st-badge-ref', ref.enabled !== false);
+
+      const cs = cfg.cloudSync || {};
+      document.getElementById('cs-enabled').checked = cs.enabled !== false;
+      document.getElementById('cs-hist').checked = cs.syncHistory !== false;
+      document.getElementById('cs-watch').checked = cs.syncWatchlist !== false;
+      document.getElementById('cs-interval').value = cs.syncIntervalMinutes ?? 15;
+      setBadge('st-badge-sync', cs.enabled !== false);
+
+      const geo = cfg.geoRules || {};
+      document.getElementById('geo-enabled').checked = Boolean(geo.enabled);
+      document.getElementById('geo-in-price').value = geo.inPriceInr ?? 99;
+      document.getElementById('geo-in-cd').value = geo.inCooldownMin ?? 12.5;
+      document.getElementById('geo-intl-price').value = geo.intlPriceUsd ?? '1.99';
+      document.getElementById('geo-intl-cd').value = geo.intlCooldownMin ?? 8.0;
+      setBadge('st-badge-geo', Boolean(geo.enabled));
+
+      const pb = cfg.playerBranding || {};
+      document.getElementById('pb-enabled').checked = Boolean(pb.watermarkEnabled);
+      document.getElementById('pb-text').value = pb.watermarkText || 'VerseStream · @viewverseofficial';
+      document.getElementById('pb-pos').value = pb.position || 'top-right';
+      document.getElementById('pb-opacity').value = pb.opacity ?? 0.35;
+      setBadge('st-badge-wm', Boolean(pb.watermarkEnabled));
+
+      const dl = cfg.deepLinkShare || {};
+      document.getElementById('dl-enabled').checked = dl.enabled !== false;
+      document.getElementById('dl-url').value = dl.baseUrl || 'https://versestreamapp.com/watch/';
+      document.getElementById('dl-tag').value = dl.cardTagline || 'Watch in 4K Ad-Free on VerseStream App';
+      setBadge('st-badge-dl', dl.enabled !== false);
+    }
+
+    const _origRenderAll2 = renderAll;
+    renderAll = function() {
+      _origRenderAll2();
+      renderGrowth();
+    };
+
+    function addThemeScheduleRule() {
+      const name = document.getElementById('ts-name').value.trim();
+      const theme = document.getElementById('ts-theme').value;
+      const startDate = document.getElementById('ts-start').value;
+      const endDate = document.getElementById('ts-end').value;
+      if (!name || !startDate || !endDate) { toast('Enter event name, start date & end date'); return; }
+      if (!state.config.themeSchedule) state.config.themeSchedule = { enabled: true, rules: [] };
+      state.config.themeSchedule.rules.push({ name, theme, startDate, endDate });
+      document.getElementById('ts-name').value = '';
+      renderGrowth();
+    }
+
+    async function saveGrowthSettings() {
+      const r = await api('/api/admin/config', 'POST', {
+        themeSchedule: {
+          enabled: document.getElementById('ts-enabled').checked,
+          rules: (state.config.themeSchedule && state.config.themeSchedule.rules) || [],
+        },
+        referral: {
+          enabled: document.getElementById('ref-enabled').checked,
+          inviterBonusDays: parseInt(document.getElementById('ref-inviter').value, 10) || 5,
+          friendBonusDays: parseInt(document.getElementById('ref-friend').value, 10) || 3,
+          maxReferralsPerUser: parseInt(document.getElementById('ref-max').value, 10) || 20,
+        },
+        cloudSync: {
+          enabled: document.getElementById('cs-enabled').checked,
+          syncHistory: document.getElementById('cs-hist').checked,
+          syncWatchlist: document.getElementById('cs-watch').checked,
+          syncIntervalMinutes: parseInt(document.getElementById('cs-interval').value, 10) || 15,
+        },
+        geoRules: {
+          enabled: document.getElementById('geo-enabled').checked,
+          inPriceInr: parseInt(document.getElementById('geo-in-price').value, 10) || 99,
+          inCooldownMin: Number(document.getElementById('geo-in-cd').value) || 12.5,
+          intlPriceUsd: document.getElementById('geo-intl-price').value.trim() || '1.99',
+          intlCooldownMin: Number(document.getElementById('geo-intl-cd').value) || 8.0,
+        },
+        playerBranding: {
+          watermarkEnabled: document.getElementById('pb-enabled').checked,
+          watermarkText: document.getElementById('pb-text').value.trim(),
+          position: document.getElementById('pb-pos').value,
+          opacity: Number(document.getElementById('pb-opacity').value) || 0.35,
+        },
+        deepLinkShare: {
+          enabled: document.getElementById('dl-enabled').checked,
+          baseUrl: document.getElementById('dl-url').value.trim(),
+          cardTagline: document.getElementById('dl-tag').value.trim(),
+        },
+      });
+      if (r.ok) {
+        state.config = r.config;
+        renderAll();
+        toast('Growth & Automation settings saved & synced to Firebase!');
+      }
+    }
+
+    if (adminKey) loadDashboard();
+  </script>
+</body>
+
+</html>

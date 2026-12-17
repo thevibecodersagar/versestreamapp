@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VerseStream Christmas Pass — 50 Pro Redeem Codes</title>
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #15803d;
+      --green-border: #86efac;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-border: #fca5a5;
+      --red-bg: #fee2e2;
+      --orange: #c2410c;
+      --orange-border: #fdba74;
+      --orange-bg: #ffedd5;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #fcd34d;
+      --coral: #dc2626;
+      --text: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #fee2e2; color: #991b1b; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse 65% 40% at 15% 0%, rgba(220, 38, 38, 0.06), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 5%, rgba(22, 163, 74, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .lights-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 20px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+      border-top: 2px solid #cbd5e1;
+    }
+    .bulb {
+      width: 7px; height: 11px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 2px;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #dc2626; box-shadow: 0 2px 6px rgba(220,38,38,0.45); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #16a34a; box-shadow: 0 2px 6px rgba(22,163,74,0.45); animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #d97706; box-shadow: 0 2px 6px rgba(217,119,6,0.45); animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #2563eb; box-shadow: 0 2px 6px rgba(37,99,235,0.45); animation-delay: 1.35s; }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.15s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .back-btn:hover { background: var(--surface-subtle); border-color: #94a3b8; }
+    .top-actions { display: inline-flex; align-items: center; gap: 8px; }
+    .music-btn.playing { border-color: var(--green-border); background: var(--green-bg); color: var(--green); }
+
+    .hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .hero-copy { text-align: left; }
+    .hero-santa-wrap {
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #fef2f2;
+      border: 3px solid #fecaca;
+      padding: 6px;
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.12);
+    }
+    .hero-santa-img {
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: santaFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes santaFloat {
+      0%, 100% { transform: translateY(4px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @media (max-width: 720px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+      .hero-copy { text-align: center; }
+      .hero-santa-wrap { margin: 0 auto; width: 124px; height: 124px; }
+      .hero-santa-img { width: 120px; height: 120px; }
+      .stats { justify-content: center !important; }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(24px, 3.8vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 500;
+      max-width: 620px;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+    .sub strong { color: var(--text); font-weight: 700; }
+    .stats {
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .dot-ind { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: #16a34a; }
+    .dot-orange { background: #f97316; }
+    .dot-red { background: #dc2626; }
+    .stat.avail { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .stat.reserved { background: var(--orange-bg); border-color: var(--orange-border); color: var(--orange); }
+    .stat.taken { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: inline-flex; gap: 6px; flex-wrap: wrap;
+      background: #e2e8f0; padding: 5px; border-radius: 12px;
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .how {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+    }
+    .code-card {
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .code-card.available {
+      background: #ffffff;
+      border: 1px solid var(--green-border);
+    }
+    .code-card.available:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+    }
+    .code-card.reserved {
+      background: #fff7ed;
+      border: 1px solid var(--orange-border);
+    }
+    .code-card.claimed {
+      background: #fef2f2;
+      border: 1px solid var(--red-border);
+      opacity: 0.92;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .available .badge {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+    .reserved .badge {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange-border);
+    }
+    .claimed .badge {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .code-val {
+      font-family: ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-align: center;
+      padding: 10px 8px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      pointer-events: none;
+    }
+    .reserved .code-val {
+      background: #ffedd5;
+      border-color: var(--orange-border);
+      color: var(--orange);
+      text-decoration: none;
+    }
+    .claimed .code-val {
+      background: #fee2e2;
+      border-color: var(--red-border);
+      color: var(--red);
+      text-decoration: line-through;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .available .copy-btn {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .available .copy-btn:hover { background: #15803d; }
+    .reserved .copy-btn {
+      background: #ffedd5;
+      color: var(--orange);
+      border: 1px solid var(--orange-border);
+      cursor: not-allowed;
+    }
+    .claimed .copy-btn {
+      background: #fee2e2;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      cursor: not-allowed;
+    }
+
+    .sparkle-dot {
+      position: fixed;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 60;
+      animation: burst 0.72s ease-out forwards;
+    }
+    @keyframes burst {
+      to { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    .gift-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .gift-modal.open { opacity: 1; pointer-events: auto; }
+    .gift-box-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      transform: scale(0.7);
+      transition: transform 0.32s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .gift-modal.open .gift-box-card { transform: scale(1); }
+    .gift-santa-img {
+      width: 92px; height: 92px;
+      border-radius: 50%;
+      border: 3px solid #fecaca;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      display: block;
+      animation: giftPop 0.7s ease-in-out infinite alternate;
+    }
+    .xmas-star-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      animation: xmasStarFly 0.95s cubic-bezier(.16, .84, .32, 1) forwards;
+    }
+    @keyframes xmasStarFly {
+      0%   { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot)); opacity: 0; }
+    }
+    @keyframes giftPop {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-6px) scale(1.06); }
+    }
+    .gift-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .gift-code-pill {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .gift-sub { font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+    .gift-sub strong { color: var(--text); font-weight: 700; }
+    .coming-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .coming-title {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+    .coming-sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .countdown-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cd-box {
+      min-width: 82px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .cd-num {
+      font-family: ui-monospace, monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <div class="lights-bar" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <img src="/assets/logo.png" alt="VerseStream" />
+        <span>VerseStream</span>
+      </a>
+      <div class="top-actions">
+        <button class="back-btn music-btn" id="music-toggle" onclick="toggleBgm()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span id="music-label">Christmas Music</span>
+        </button>
+        <a class="back-btn" href="/">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to Home
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+          Christmas 2026 Limited Giveaway
+        </div>
+        <h1>50 Free Pro Pass Redeem Codes</h1>
+        <p class="sub">
+          <strong>Green</strong> codes are available — click <strong>Copy Code</strong> and redeem inside
+          <strong>VerseStream App → Go Premium → Redeem Code</strong>. Copying holds the code in
+          <strong>Orange</strong> for <strong>3 minutes</strong> (if not redeemed in 3 min, it returns to <strong>Green</strong>).
+          Once redeemed in the app, it turns <strong>Red &amp; Crossed</strong> for everyone.
+        </p>
+        <div class="stats">
+          <div class="stat">Total: <span id="st-total">50</span></div>
+          <div class="stat avail"><span class="dot-ind dot-green"></span> Available: <span id="st-avail">50</span></div>
+          <div class="stat reserved"><span class="dot-ind dot-orange"></span> Pending (3m): <span id="st-res">0</span></div>
+          <div class="stat taken"><span class="dot-ind dot-red"></span> Redeemed: <span id="st-taken">0</span></div>
+        </div>
+      </div>
+      <div class="hero-santa-wrap">
+        <img class="hero-santa-img" src="/assets/santa-claus.jpg" alt="Santa Claus" />
+      </div>
+    </div>
+
+    <div id="coming-soon-box" class="coming-card" style="display:none">
+      <div class="coming-title">Coming Soon — 20 Dec 2026, 12:00 PM</div>
+      <p class="coming-sub">50 Free VerseStream Pro Pass Redeem Codes will unlock right here when the countdown ends.</p>
+      <div class="countdown-row">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Minutes</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Seconds</span></div>
+      </div>
+    </div>
+
+    <div id="codes-section">
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab active" onclick="setFilter('all', this)">All Codes</button>
+          <button class="tab" onclick="setFilter('available', this)"><span class="dot-ind dot-green"></span> Available</button>
+          <button class="tab" onclick="setFilter('reserved', this)"><span class="dot-ind dot-orange"></span> Pending (3m)</button>
+          <button class="tab" onclick="setFilter('redeemed', this)"><span class="dot-ind dot-red"></span> Redeemed</button>
+        </div>
+        <div class="how">Live status refreshes every 5s</div>
+      </div>
+
+      <div class="grid" id="codes-grid"></div>
+    </div>
+  </div>
+
+  <div class="gift-modal" id="gift-modal" onclick="closeGiftModal()">
+    <div class="gift-box-card" onclick="event.stopPropagation()">
+      <img class="gift-santa-img" src="/assets/santa-claus.jpg" alt="Santa Claus" />
+      <div class="gift-title">Merry Christmas · Gift Claimed</div>
+      <div class="gift-code-pill" id="gift-code-text">XMAS26-XXXXXX</div>
+      <div class="gift-sub">Copied to clipboard. Open <strong>VerseStream App → Go Premium → Redeem Code</strong> to activate.</div>
+    </div>
+  </div>
+
+  <script>
+    let allCodes = [];
+    let currentFilter = 'all';
+    let audioCtx = null;
+    let bgmMasterGain = null;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+
+    // Gentle looping "Jingle Bells" music-box background melody at 50% volume
+    const JINGLE_NOTES = [
+      [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+      [659.25, 0.28], [659.25, 0.28], [659.25, 0.56],
+      [659.25, 0.28], [783.99, 0.28], [523.25, 0.42], [587.33, 0.14], [659.25, 0.85],
+      [698.46, 0.28], [698.46, 0.28], [698.46, 0.42], [698.46, 0.14],
+      [698.46, 0.28], [659.25, 0.28], [659.25, 0.28], [659.25, 0.14], [659.25, 0.14],
+      [659.25, 0.28], [587.33, 0.28], [587.33, 0.28], [659.25, 0.28], [587.33, 0.56], [783.99, 0.56]
+    ];
+    let noteIdx = 0;
+
+    function ensureAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+        bgmMasterGain = audioCtx.createGain();
+        bgmMasterGain.gain.value = 1.0; // 100% volume
+        bgmMasterGain.connect(audioCtx.destination);
+      }
+      return audioCtx;
+    }
+
+    function updateMusicUi() {
+      const btn = document.getElementById('music-toggle');
+      const lbl = document.getElementById('music-label');
+      if (!btn || !lbl) return;
+      btn.classList.toggle('playing', bgmPlaying);
+      lbl.textContent = bgmPlaying ? 'Music: On' : 'Music: Off';
+    }
+
+    function scheduleNextBgmNote() {
+      if (!bgmPlaying || !audioCtx || audioCtx.state !== 'running') return;
+      const [freq, dur] = JINGLE_NOTES[noteIdx % JINGLE_NOTES.length];
+      noteIdx++;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.92);
+      osc.connect(g);
+      g.connect(bgmMasterGain);
+      osc.start(now);
+      osc.stop(now + dur);
+      bgmTimer = setTimeout(scheduleNextBgmNote, dur * 1000);
+    }
+
+    async function startBgm() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      if (ctx.state === 'suspended') {
+        try { await ctx.resume(); } catch (_) {}
+      }
+      if (ctx.state === 'running' && !bgmPlaying) {
+        bgmPlaying = true;
+        updateMusicUi();
+        scheduleNextBgmNote();
+      }
+    }
+
+    function stopBgm() {
+      bgmPlaying = false;
+      if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+      updateMusicUi();
+    }
+
+    function toggleBgm() {
+      if (bgmPlaying) stopBgm();
+      else startBgm();
+    }
+
+    // Auto-start on load (and fallback to first tap/click if browser blocks autoplay)
+    window.addEventListener('load', () => { startBgm(); });
+    ['pointerdown', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (!bgmPlaying && audioCtx?.state !== 'running') startBgm();
+      }, { once: true });
+    });
+
+    // Synthesizes a festive Christmas sleigh-bell / chime jingle synchronously on click
+    function playChristmasChime() {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const notes = [659.25, 830.61, 987.77, 1318.51];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.58);
+        });
+      } catch (_) {}
+    }
+
+    let giftTimer = null;
+    function closeGiftModal() {
+      document.getElementById('gift-modal').classList.remove('open');
+      if (giftTimer) { clearTimeout(giftTimer); giftTimer = null; }
+    }
+    function showGiftCelebration(code) {
+      document.getElementById('gift-code-text').textContent = code;
+      document.getElementById('gift-modal').classList.add('open');
+      if (giftTimer) clearTimeout(giftTimer);
+      giftTimer = setTimeout(closeGiftModal, 2400);
+    }
+
+    function spawnConfetti(x, y) {
+      const colors = ['#34d399', '#fbbf24', '#fb7185', '#ffffff'];
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 20 + (Math.random() * 0.25);
+        const dist = 50 + Math.random() * 85;
+        dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        dot.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 750);
+      }
+      // Crisp vector Snowflakes & Christmas Stars bursting out
+      const starSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>`;
+      const flakeSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>`;
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'xmas-star-burst';
+        el.innerHTML = i % 2 === 0 ? starSvg : flakeSvg;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 75 + Math.random() * 105;
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
+        el.style.setProperty('--rot', (Math.random() * 320 - 160) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderGrid();
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      return Promise.resolve();
+    }
+
+    async function claimAndCopy(code, ev) {
+      playChristmasChime();
+      if (ev && ev.clientX) spawnConfetti(ev.clientX, ev.clientY);
+      showGiftCelebration(code);
+      try {
+        await copyTextFallback(code);
+      } catch (_) {}
+      try {
+        const res = await fetch('/api/christmas-codes/claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+        if (data && data.codes) applyPayload(data);
+      } catch (_) {}
+    }
+
+    let pageMode = 'coming_soon';
+    let unlockAtMs = Date.parse('2026-12-20T12:00:00+05:30');
+
+    function updateCountdown() {
+      const box = document.getElementById('coming-soon-box');
+      const sec = document.getElementById('codes-section');
+      const now = Date.now();
+      const isLocked = pageMode === 'coming_soon' && now < unlockAtMs;
+      box.style.display = isLocked ? 'block' : 'none';
+      sec.style.display = isLocked ? 'none' : 'block';
+      if (!isLocked) return;
+      const diff = Math.max(0, unlockAtMs - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(() => {
+      updateCountdown();
+      if (allCodes.some(c => c.status === 'reserved')) renderGrid();
+    }, 1000);
+
+    function applyPayload(data) {
+      if (data.mode) pageMode = data.mode;
+      if (data.unlockAt) {
+        const parsed = Date.parse(data.unlockAt);
+        if (!Number.isNaN(parsed)) unlockAtMs = parsed;
+      }
+      allCodes = data.codes || [];
+      document.getElementById('st-total').textContent = data.total ?? allCodes.length;
+      document.getElementById('st-avail').textContent = data.available ?? allCodes.filter(c => c.status === 'available').length;
+      document.getElementById('st-res').textContent = data.reserved ?? allCodes.filter(c => c.status === 'reserved').length;
+      document.getElementById('st-taken').textContent = data.redeemed ?? data.claimed ?? allCodes.filter(c => c.claimed).length;
+      updateCountdown();
+      renderGrid();
+    }
+
+    const COPY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const LOCK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+
+    function fmtHold(untilMs) {
+      const sec = Math.max(0, Math.ceil((untilMs - Date.now()) / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}m ${String(s).padStart(2, '0')}s`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('codes-grid');
+      const now = Date.now();
+      const normalized = allCodes.map(item => {
+        if (item.claimed || item.status === 'redeemed') return { ...item, effStatus: 'redeemed' };
+        if (item.status === 'reserved' && item.reservedUntil > now) return { ...item, effStatus: 'reserved' };
+        return { ...item, effStatus: 'available' };
+      });
+      const filtered = normalized.filter(item => {
+        if (currentFilter === 'available') return item.effStatus === 'available';
+        if (currentFilter === 'reserved') return item.effStatus === 'reserved';
+        if (currentFilter === 'redeemed') return item.effStatus === 'redeemed';
+        return true;
+      });
+      grid.innerHTML = filtered.map(item => {
+        const st = item.effStatus;
+        const cls = st === 'redeemed' ? 'claimed' : (st === 'reserved' ? 'reserved' : 'available');
+        const dotCls = st === 'redeemed' ? 'dot-red' : (st === 'reserved' ? 'dot-orange' : 'dot-green');
+        const badgeText = st === 'redeemed' ? 'Redeemed' : (st === 'reserved' ? `Pending ${fmtHold(item.reservedUntil)}` : 'Available');
+        const btnContent = st === 'redeemed'
+          ? `${LOCK_SVG} Redeemed`
+          : (st === 'reserved' ? `Held (${fmtHold(item.reservedUntil)})` : `${COPY_SVG} Copy Code`);
+        const disabledAttr = st === 'available' ? `onclick="claimAndCopy('${item.code}', event)"` : 'disabled';
+        return `
+          <div class="code-card ${cls}">
+            <div class="card-top">
+              <span>#${allCodes.findIndex(x => x.code === item.code) + 1} · Pro Pass</span>
+              <span class="badge"><span class="dot-ind ${dotCls}"></span> ${badgeText}</span>
+            </div>
+            <div class="code-val" oncopy="return false;" oncontextmenu="return false;">${item.code}</div>
+            <button class="copy-btn" ${disabledAttr}>${btnContent}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadCodes() {
+      try {
+        const res = await fetch('/api/christmas-codes', { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok) applyPayload(data);
+      } catch (_) {}
+    }
+
+    async function applyLiveTheme() {
+      try {
+        const res = await fetch('/api/app-config', { cache: 'no-store' });
+        const j = await res.json();
+        const th = j && j.config && j.config.theme && j.config.theme.activeTheme;
+        const map = {
+          christmas: '#dc2626', newyear: '#d97706', diwali: '#f59e0b', holi: '#db2777',
+          eid: '#047857', republic: '#ea580c', navratri: '#c2410c', cricket: '#1d4ed8',
+          valentine: '#e11d48', halloween: '#7c3aed', default: '#dc2626'
+        };
+        if (th && map[th]) document.documentElement.style.setProperty('--coral', map[th]);
+      } catch (_) {}
+    }
+    applyLiveTheme();
+    loadCodes();
+    setInterval(loadCodes, 5000);
+
+    (function startSnow() {
+      const c = document.getElementById('snow');
+      const ctx = c.getContext('2d');
+      let w = c.width = window.innerWidth;
+      let h = c.height = window.innerHeight;
+      window.addEventListener('resize', () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+      const flakes = Array.from({ length: 60 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.9,
+        s: Math.random() * 0.85 + 0.35,
+        d: Math.random() * 0.4 - 0.2
+      }));
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(100,116,139,0.35)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += f.d;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
+        ctx.fill();
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
