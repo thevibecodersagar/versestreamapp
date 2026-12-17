@@ -513,6 +513,35 @@ function defaultAdminConfig() {
   };
 }
 
+function expandMultiProviders(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of list) {
+    if (!item || !item.name) continue;
+    const key = String(item.internalName || item.name).trim().toLowerCase();
+    const subs = MULTI_SUB_PROVIDERS[key];
+    if (subs && subs.length) {
+      for (const sub of subs) {
+        const sk = sub.toLowerCase();
+        if (seen.has(sk)) continue;
+        seen.add(sk);
+        out.push({
+          ...item,
+          name: sub,
+          internalName: sub,
+          parentPlugin: item.name,
+        });
+      }
+    } else {
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
 function loadAdminConfig() {
   const def = defaultAdminConfig();
   try {
@@ -522,6 +551,9 @@ function loadAdminConfig() {
       if (!merged.providers) merged.providers = def.providers;
       if (!Array.isArray(merged.providers.extraRepos) || merged.providers.extraRepos.length === 0) {
         merged.providers.extraRepos = def.providers.extraRepos;
+      }
+      if (Array.isArray(merged.providers.orderedProviders)) {
+        merged.providers.orderedProviders = expandMultiProviders(merged.providers.orderedProviders);
       }
       return merged;
     }
@@ -1857,6 +1889,9 @@ async function hydrateAdminConfigFromFirestore() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
+        if (parsed.providers && Array.isArray(parsed.providers.orderedProviders)) {
+          parsed.providers.orderedProviders = expandMultiProviders(parsed.providers.orderedProviders);
+        }
         fs.writeFileSync(ADMIN_CONFIG_FILE, JSON.stringify(parsed, null, 2), 'utf8');
         console.log('Hydrated admin-config.json from Firestore app_config/live');
       }
