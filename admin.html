@@ -1266,23 +1266,36 @@
       return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function togglePinProv(i) {
+      const p = state.config.providers.orderedProviders[i];
+      if (!p) return;
+      p.pinned = !p.pinned;
+      if (p.pinned) {
+        const [item] = state.config.providers.orderedProviders.splice(i, 1);
+        state.config.providers.orderedProviders.unshift(item);
+      }
+      renderProviders();
+    }
+
     function renderProviders() {
       const list = state.config.providers.orderedProviders || [];
       const countEl = document.getElementById('prov-count');
       if (countEl) countEl.textContent = list.length;
       document.getElementById('prov-list').innerHTML = list.map((p, i) => `
-        <div class="list-item">
-          <div class="row">
-            <input type="checkbox" class="toggle" ${p.enabled ? 'checked' : ''} onchange="state.config.providers.orderedProviders[${i}].enabled=this.checked" />
-            <div>
-              <strong>${i + 1}. ${esc(p.name)}${p.parentPlugin ? ` <span style="color:var(--muted);font-weight:600">(${esc(p.parentPlugin)})</span>` : ''}</strong>
-              ${p.repoName ? `<span class="badge badge-green" style="margin-left:6px">${esc(p.repoName)}</span>` : ''}
+        <div class="list-item" style="flex-wrap:nowrap;padding:9px 11px;gap:8px">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1">
+            <input type="checkbox" class="toggle" style="flex-shrink:0" ${p.enabled ? 'checked' : ''} onchange="state.config.providers.orderedProviders[${i}].enabled=this.checked" />
+            <div style="min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <strong style="white-space:nowrap">${i + 1}. ${esc(p.name)}</strong>
+              ${p.parentPlugin ? `<span class="badge badge-amber">${esc(p.parentPlugin)}</span>` : ''}
+              ${p.repoName ? `<span class="badge badge-green">${esc(p.repoName)}</span>` : ''}
             </div>
           </div>
-          <div class="row">
-            <button class="btn" style="padding:4px 9px" onclick="moveProv(${i}, -1)">Up</button>
-            <button class="btn" style="padding:4px 9px" onclick="moveProv(${i}, 1)">Down</button>
-            <button class="btn btn-red" style="padding:4px 9px" onclick="removeProv(${i})">Remove</button>
+          <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+            <button class="btn" style="padding:4px 8px;font-size:11.5px;${p.pinned ? 'background:#fef3c7;border-color:#f59e0b;color:#b45309' : ''}" onclick="togglePinProv(${i})">${p.pinned ? 'Pinned' : 'Pin'}</button>
+            <button class="btn" style="padding:4px 7px;font-size:11.5px" onclick="moveProv(${i}, -1)">Up</button>
+            <button class="btn" style="padding:4px 7px;font-size:11.5px" onclick="moveProv(${i}, 1)">Down</button>
+            <button class="btn btn-red" style="padding:4px 8px;font-size:11.5px" onclick="removeProv(${i})">Del</button>
           </div>
         </div>
       `).join('');
