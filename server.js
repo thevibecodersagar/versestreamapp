@@ -381,37 +381,37 @@ function defaultAdminConfig() {
     providers: {
       defaultHomeProvider: 'MoviesHunt',
       orderedProviders: [
-        { name: 'MoviesHunt', internalName: 'MoviesHunt', repoName: 'Desi', enabled: true },
-        { name: 'MovieBox Native', internalName: 'MovieBox Native', parentPlugin: 'MovieBox', repoName: 'Desi', enabled: true },
-        { name: 'Netflix Hindi', internalName: 'Netflix Hindi', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
-        { name: 'Amazon Prime Video', internalName: 'Amazon Prime Video', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
-        { name: 'Jio Hotstar', internalName: 'Jio Hotstar', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
-        { name: 'Disney', internalName: 'Disney', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
-        { name: 'Netflix', internalName: 'Netflix', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'Prime Video', internalName: 'Prime Video', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'Hotstar', internalName: 'Hotstar', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'Disney+', internalName: 'Disney+', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'Crunchyroll', internalName: 'Crunchyroll', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'MX Player', internalName: 'MX Player', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'SonyLIV', internalName: 'SonyLIV', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
-        { name: 'MoviesDrive Hindi', internalName: 'MoviesDrive Hindi', parentPlugin: 'MoviesDrive', repoName: 'Desi', enabled: true },
-        { name: 'PiratexPlay', internalName: 'PiratexPlay', repoName: 'AllForU', enabled: true },
-        { name: 'AnimeVilla', internalName: 'AnimeVilla', repoName: 'Desi', enabled: true },
-        { name: 'Movies4U', internalName: 'Movies4U', repoName: 'Desi', enabled: true },
-        { name: 'HDHub4u', internalName: 'HDHub4u', repoName: 'Desi', enabled: true },
-        { name: 'VegaMovies', internalName: 'VegaMovies', repoName: 'Desi', enabled: true },
-        { name: '4KHDHub', internalName: '4KHDHub', repoName: 'Desi', enabled: true },
-        { name: 'ToonPlay', internalName: 'ToonPlay', repoName: 'Desi', enabled: true },
-        { name: 'AnimeDubHindi', internalName: 'AnimeDubHindi', repoName: 'Desi', enabled: true },
-        { name: 'WatchDrama', internalName: 'WatchDrama', repoName: 'Desi', enabled: true },
-        { name: 'AryaVidya', internalName: 'AryaVidya', repoName: 'Desi', enabled: true },
-        { name: 'AniVortex', internalName: 'AniVortex', repoName: 'AllForU', enabled: true },
-        { name: 'HindiDrama', internalName: 'HindiDrama', repoName: 'AllForU', enabled: true },
-        { name: '📺 JIO TV (IND)', internalName: '📺 JIO TV (IND)', parentPlugin: 'JioTV', repoName: 'AllForU', enabled: true },
-        { name: 'Live Sports', internalName: 'Live Sports', parentPlugin: 'LiveSports', repoName: 'AllForU', enabled: true },
-        { name: 'SimpMusic', internalName: 'SimpMusic', repoName: 'AllForU', enabled: true },
-        { name: 'SmartTube', internalName: 'SmartTube', repoName: 'AllForU', enabled: true },
-        { name: 'WatchAnimeWorld', internalName: 'WatchAnimeWorld', repoName: 'AllForU', enabled: true },
+        { name: 'MoviesHunt', internalName: 'MoviesHunt', repoName: 'Desi', enabled: true, pinned: true },
+        { name: 'Netflix', internalName: 'Netflix', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'Prime Video', internalName: 'Prime Video', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'Hotstar', internalName: 'Hotstar', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'Disney+', internalName: 'Disney+', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'MovieBox Native', internalName: 'MovieBox Native', parentPlugin: 'MovieBox', repoName: 'Desi', enabled: true, pinned: true },
+        { name: 'PiratexPlay', internalName: 'PiratexPlay', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'AnimeVilla', internalName: 'AnimeVilla', repoName: 'Desi', enabled: true, pinned: true },
+        { name: 'AniVortex', internalName: 'AniVortex', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'WatchAnimeWorld', internalName: 'WatchAnimeWorld', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'HindiDrama', internalName: 'HindiDrama', repoName: 'AllForU', enabled: true, pinned: true },
+        { name: 'Netflix Hindi', internalName: 'Netflix Hindi', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'Amazon Prime Video', internalName: 'Amazon Prime Video', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'Jio Hotstar', internalName: 'Jio Hotstar', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'Disney', internalName: 'Disney', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'Crunchyroll', internalName: 'Crunchyroll', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'MX Player', internalName: 'MX Player', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'SonyLIV', internalName: 'SonyLIV', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'MoviesDrive Hindi', internalName: 'MoviesDrive Hindi', parentPlugin: 'MoviesDrive', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'Movies4U', internalName: 'Movies4U', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'HDHub4u', internalName: 'HDHub4u', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'VegaMovies', internalName: 'VegaMovies', repoName: 'Desi', enabled: true, pinned: false },
+        { name: '4KHDHub', internalName: '4KHDHub', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'ToonPlay', internalName: 'ToonPlay', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'AnimeDubHindi', internalName: 'AnimeDubHindi', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'WatchDrama', internalName: 'WatchDrama', repoName: 'Desi', enabled: true, pinned: false },
+        { name: 'AryaVidya', internalName: 'AryaVidya', repoName: 'Desi', enabled: true, pinned: false },
+        { name: '📺 JIO TV (IND)', internalName: '📺 JIO TV (IND)', parentPlugin: 'JioTV', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'Live Sports', internalName: 'Live Sports', parentPlugin: 'LiveSports', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'SimpMusic', internalName: 'SimpMusic', repoName: 'AllForU', enabled: true, pinned: false },
+        { name: 'SmartTube', internalName: 'SmartTube', repoName: 'AllForU', enabled: true, pinned: false },
       ],
       extraRepos: BUILT_IN_REPOS.map((r) => ({ ...r })),
     },
@@ -513,8 +513,15 @@ function defaultAdminConfig() {
   };
 }
 
+const DEFAULT_PINNED_SET = new Set([
+  'movieshunt', 'netflix', 'prime video', 'hotstar', 'disney+',
+  'moviebox native', 'moviebox', 'piratexplay', 'animevilla',
+  'anivortex', 'watchanimeworld', 'hindidrama',
+]);
+
 function expandMultiProviders(list) {
   if (!Array.isArray(list)) return [];
+  const hasAnyPin = list.some((x) => x && typeof x.pinned === 'boolean');
   const out = [];
   const seen = new Set();
   for (const item of list) {
@@ -531,12 +538,16 @@ function expandMultiProviders(list) {
           name: sub,
           internalName: sub,
           parentPlugin: item.name,
+          pinned: typeof item.pinned === 'boolean' ? item.pinned : DEFAULT_PINNED_SET.has(sk),
         });
       }
     } else {
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push(item);
+      out.push({
+        ...item,
+        pinned: typeof item.pinned === 'boolean' ? item.pinned : (!hasAnyPin && DEFAULT_PINNED_SET.has(key)),
+      });
     }
   }
   return out;
