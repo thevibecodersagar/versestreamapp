@@ -362,6 +362,15 @@ async function fetchJsonFollow(urlStr, depth = 0) {
   });
 }
 
+const MULTI_SUB_PROVIDERS = {
+  allott: ['Netflix', 'Prime Video', 'Hotstar', 'Disney+', 'Crunchyroll', 'MX Player', 'SonyLIV'],
+  ottsource: ['Netflix Hindi', 'Amazon Prime Video', 'Jio Hotstar', 'Disney'],
+  moviesdrive: ['MoviesDrive Hindi'],
+  moviebox: ['MovieBox Native'],
+  jiotv: ['📺 JIO TV (IND)'],
+  livesports: ['Live Sports'],
+};
+
 function defaultAdminConfig() {
   return {
     redeemPage: {
@@ -373,27 +382,36 @@ function defaultAdminConfig() {
       defaultHomeProvider: 'MoviesHunt',
       orderedProviders: [
         { name: 'MoviesHunt', internalName: 'MoviesHunt', repoName: 'Desi', enabled: true },
-        { name: 'MovieBox', internalName: 'MovieBox', repoName: 'Desi', enabled: true },
+        { name: 'MovieBox Native', internalName: 'MovieBox Native', parentPlugin: 'MovieBox', repoName: 'Desi', enabled: true },
+        { name: 'Netflix Hindi', internalName: 'Netflix Hindi', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
+        { name: 'Amazon Prime Video', internalName: 'Amazon Prime Video', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
+        { name: 'Jio Hotstar', internalName: 'Jio Hotstar', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
+        { name: 'Disney', internalName: 'Disney', parentPlugin: 'OTTSource', repoName: 'Desi', enabled: true },
+        { name: 'Netflix', internalName: 'Netflix', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'Prime Video', internalName: 'Prime Video', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'Hotstar', internalName: 'Hotstar', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'Disney+', internalName: 'Disney+', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'Crunchyroll', internalName: 'Crunchyroll', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'MX Player', internalName: 'MX Player', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'SonyLIV', internalName: 'SonyLIV', parentPlugin: 'AllOTT', repoName: 'AllForU', enabled: true },
+        { name: 'MoviesDrive Hindi', internalName: 'MoviesDrive Hindi', parentPlugin: 'MoviesDrive', repoName: 'Desi', enabled: true },
         { name: 'PiratexPlay', internalName: 'PiratexPlay', repoName: 'AllForU', enabled: true },
         { name: 'AnimeVilla', internalName: 'AnimeVilla', repoName: 'Desi', enabled: true },
         { name: 'Movies4U', internalName: 'Movies4U', repoName: 'Desi', enabled: true },
         { name: 'HDHub4u', internalName: 'HDHub4u', repoName: 'Desi', enabled: true },
-        { name: 'MoviesDrive', internalName: 'MoviesDrive', repoName: 'Desi', enabled: true },
         { name: 'VegaMovies', internalName: 'VegaMovies', repoName: 'Desi', enabled: true },
         { name: '4KHDHub', internalName: '4KHDHub', repoName: 'Desi', enabled: true },
         { name: 'ToonPlay', internalName: 'ToonPlay', repoName: 'Desi', enabled: true },
-        { name: 'OTTSource', internalName: 'OTTSource', repoName: 'Desi', enabled: true },
         { name: 'AnimeDubHindi', internalName: 'AnimeDubHindi', repoName: 'Desi', enabled: true },
         { name: 'WatchDrama', internalName: 'WatchDrama', repoName: 'Desi', enabled: true },
         { name: 'AryaVidya', internalName: 'AryaVidya', repoName: 'Desi', enabled: true },
-        { name: 'AllOTT', internalName: 'AllOTT', repoName: 'AllForU', enabled: true },
         { name: 'AniVortex', internalName: 'AniVortex', repoName: 'AllForU', enabled: true },
         { name: 'HindiDrama', internalName: 'HindiDrama', repoName: 'AllForU', enabled: true },
-        { name: 'JioTV', internalName: 'JioTV', repoName: 'AllForU', enabled: true },
+        { name: '📺 JIO TV (IND)', internalName: '📺 JIO TV (IND)', parentPlugin: 'JioTV', repoName: 'AllForU', enabled: true },
+        { name: 'Live Sports', internalName: 'Live Sports', parentPlugin: 'LiveSports', repoName: 'AllForU', enabled: true },
         { name: 'SimpMusic', internalName: 'SimpMusic', repoName: 'AllForU', enabled: true },
         { name: 'SmartTube', internalName: 'SmartTube', repoName: 'AllForU', enabled: true },
         { name: 'WatchAnimeWorld', internalName: 'WatchAnimeWorld', repoName: 'AllForU', enabled: true },
-        { name: 'LiveSports', internalName: 'LiveSports', repoName: 'AllForU', enabled: true },
       ],
       extraRepos: BUILT_IN_REPOS.map((r) => ({ ...r })),
     },
@@ -774,11 +792,34 @@ const server = http.createServer((req, res) => {
             : [];
 
           let nextList;
+          const subNames = MULTI_SUB_PROVIDERS[key] || null;
           if (action === 'remove') {
             nextList = list.filter((p) => {
               const pKey = String(p.internalName || p.name || '').trim().toLowerCase();
-              return pKey !== key && String(p.name || '').trim().toLowerCase() !== name.toLowerCase();
+              const pParent = String(p.parentPlugin || '').trim().toLowerCase();
+              return pKey !== key && String(p.name || '').trim().toLowerCase() !== name.toLowerCase() && pParent !== key && pParent !== name.toLowerCase();
             });
+          } else if (subNames && subNames.length) {
+            nextList = [...list];
+            for (const sub of subNames) {
+              const subLow = sub.toLowerCase();
+              const idx = nextList.findIndex((p) => String(p.name || '').trim().toLowerCase() === subLow);
+              if (idx >= 0) {
+                nextList[idx] = { ...nextList[idx], parentPlugin: name, enabled: true, url: plugin.url || nextList[idx].url, repoName: plugin.repoName || nextList[idx].repoName };
+              } else {
+                nextList.push({
+                  name: sub,
+                  internalName: sub,
+                  parentPlugin: name,
+                  url: String(plugin.url || ''),
+                  repoName: String(plugin.repoName || ''),
+                  repoUrl: String(plugin.repoUrl || ''),
+                  tvTypes: Array.isArray(plugin.tvTypes) ? plugin.tvTypes : [],
+                  language: String(plugin.language || ''),
+                  enabled: true,
+                });
+              }
+            }
           } else {
             const exists = list.some((p) => {
               const pKey = String(p.internalName || p.name || '').trim().toLowerCase();

@@ -1275,7 +1275,7 @@
           <div class="row">
             <input type="checkbox" class="toggle" ${p.enabled ? 'checked' : ''} onchange="state.config.providers.orderedProviders[${i}].enabled=this.checked" />
             <div>
-              <strong>${i + 1}. ${esc(p.name)}</strong>
+              <strong>${i + 1}. ${esc(p.name)}${p.parentPlugin ? ` <span style="color:var(--muted);font-weight:600">(${esc(p.parentPlugin)})</span>` : ''}</strong>
               ${p.repoName ? `<span class="badge badge-green" style="margin-left:6px">${esc(p.repoName)}</span>` : ''}
             </div>
           </div>
@@ -1386,9 +1386,12 @@
       if (!rb) return;
       const activeFilter = rb.activeFilter || 'ALL';
       const q = (document.getElementById('rb-search').value || '').trim().toLowerCase();
-      const installedKeys = new Set(
-        (state.config.providers.orderedProviders || []).map((p) => String(p.internalName || p.name || '').trim().toLowerCase())
-      );
+      const installedKeys = new Set();
+      (state.config.providers.orderedProviders || []).forEach((p) => {
+        if (p.internalName) installedKeys.add(String(p.internalName).trim().toLowerCase());
+        if (p.name) installedKeys.add(String(p.name).trim().toLowerCase());
+        if (p.parentPlugin) installedKeys.add(String(p.parentPlugin).trim().toLowerCase());
+      });
 
       const tabsEl = document.getElementById('rb-tabs');
       if (tabsEl && rb.byRepo) {
