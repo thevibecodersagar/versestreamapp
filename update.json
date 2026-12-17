@@ -1,9 +1,9 @@
 {
-  "versionCode": 98,
+  "versionCode": 99,
   "versionName": "2.5",
-  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=98",
+  "updateUrl": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=99",
   "updateUrls": {
-    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=98"
+    "universal": "https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk?v=99"
   },
   "changelog": "VerseStream v2.5 (Build 94) — Updated UPI QR, Smoother Nav Bar & Smart OTT Ads:\n• Updated ₹99 UPI QR & UPI ID (ramsagar0143@sbi) with 12-Digit UTR Auto-Verify & Redeem Code Pro Pass\n• Disabled accidental horizontal swipe-to-switch-tab on empty space inside tabs (switch tabs cleanly via Nav Bar)\n• Boxed Quality Sources (4K, 1080p, 720p, SD) & preloaded 30m OTT mid-roll (100% Zero Ads for Pro)",
   "forceUpdate": true
