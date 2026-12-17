@@ -1846,7 +1846,26 @@ const server = http.createServer((req, res) => {
   });
 });
 
+async function hydrateAdminConfigFromFirestore() {
+  try {
+    const { clientEmail, privateKey, projectId } = getFirestoreCredentials();
+    if (!clientEmail || !privateKey) return;
+    const accessToken = await getFirestoreAccessToken(clientEmail, privateKey);
+    const fsUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/app_config/live`;
+    const resp = await httpsRequestJson(fsUrl, 'GET', { Authorization: `Bearer ${accessToken}` });
+    const raw = resp.json && resp.json.fields && resp.json.fields.json && resp.json.fields.json.stringValue;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        fs.writeFileSync(ADMIN_CONFIG_FILE, JSON.stringify(parsed, null, 2), 'utf8');
+        console.log('Hydrated admin-config.json from Firestore app_config/live');
+      }
+    }
+  } catch {}
+}
+
 server.listen(PORT, HOST, () => {
   console.log(`VerseStream server listening on http://${HOST}:${PORT}`);
+  hydrateAdminConfigFromFirestore();
 });
 
