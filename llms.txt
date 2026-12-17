@@ -1,0 +1,27 @@
+# VerseStream
+
+> Client-side open-source multi-media streaming player and indexing engine for Android, Android TV, Fire TV, and Web.
+
+VerseStream (`versestreamapp.com`) lets users stream Movies, Web Series, Anime, K-Dramas, Live TV, Music, SmartTube, and Mini Games across 20+ external servers without hosting or uploading any media files on its own infrastructure.
+
+## Key Links
+
+- [Homepage (HTML)](https://versestreamapp.com/): Official landing page with interactive app tour, 20+ server list, plans, and 2-minute install guide.
+- [Homepage (Markdown)](https://versestreamapp.com/index.md): Token-efficient Markdown summary of VerseStream.
+- [Direct Universal APK (v2.0)](https://versestreamapp.com/downloads/VerseStream%20Apk/VerseStream.apk): Latest Android / Android TV / Fire TV universal APK (91.43 MB).
+- [TV Short Redirect (/apk)](https://versestreamapp.com/apk): Direct 302 redirect to the latest GitHub Release APK (also accessible via AFTVnews Downloader code `8232505`).
+- [App Update Manifest](https://versestreamapp.com/update.json): JSON update feed (versionCode 92, versionName 2.0).
+- [MCP Server Card](https://versestreamapp.com/.well-known/mcp/server-card.json): SEP-1649 metadata describing WebMCP tools exposed on the site.
+
+## Plans & Pricing
+
+- **Free Plan (₹0 / month):** Access to all 20+ servers, Live TV, Music, SmartTube & Games on Android, TV & Web (ad-supported).
+- **Ad-Free Pro (₹99 / month):** 100% zero ads across player, home & downloads with priority 4K 2160p & dual-audio streams.
+
+## Company, Contact & Legal
+
+- [About VerseStream](https://versestreamapp.com/about): Architecture, non-hosting philosophy, and supported platforms.
+- [Contact & Support](https://versestreamapp.com/contact): Telegram community (@viewverseofficial) and DMCA/legal email (dmca@versestreamapp.com).
+- [Privacy Policy](https://versestreamapp.com/privacy-policy): Client-side privacy commitments.
+- [Terms of Use](https://versestreamapp.com/terms-of-use): Acceptable use and 17 U.S.C. § 512 DMCA Safe Harbor rules.
+

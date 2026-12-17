@@ -1,0 +1,17 @@
+downloads/
+node_modules/
+.git/
+.github/
+server.js
+local-server.js
+start.bat
+package.json
+package-lock.json
+worker.js
+wrangler.jsonc
+vercel.json
+.vercelignore
+.gitignore
+.assetsignore
+README.md
+

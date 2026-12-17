@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerseStream TV Login — Sign in with Google</title>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #3a0b14 0%, #140408 55%, #070203 100%);
+      color: #fff;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(25, 7, 11, 0.94);
+      border: 1.5px solid rgba(255, 138, 0, 0.45);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 214, 0, 0.14);
+      border: 1px solid #ffd600;
+      color: #ffd600;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .timer {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffb74d;
+      margin-bottom: 14px;
+      min-height: 18px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd600;
+      margin-bottom: 6px;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 214, 0, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .code-input:focus {
+      border-color: #ffd600;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff385c 0%, #ff6b35 50%, #ff8a00 100%);
+      box-shadow: 0 8px 24px rgba(255, 81, 47, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status.ok {
+      display: block;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+    }
+
+    .status.err {
+      display: block;
+      background: rgba(248, 113, 113, 0.15);
+      border: 1px solid #f87171;
+      color: #fecaca;
+    }
+
+    .status.info {
+      display: block;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.55);
+      color: #fef08a;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #1d080d;
+      border: 2px solid #4ade80;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.18);
+      border: 2px solid #4ade80;
+      color: #4ade80;
+      font-size: 28px;
+      line-height: 52px;
+      font-weight: 800;
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 13.5px;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="badge">VERSESTREAM TV / EMULATOR LOGIN</div>
+    <h1>Sign in with Google</h1>
+    <p>Enter the 6-character TV Code shown next to the QR code (e.g. XD6H2Z), then sign in with Gmail.</p>
+    <div id="timerText" class="timer"></div>
+    <label for="pairCodeInput">6-CHARACTER TV CODE</label>
+    <input id="pairCodeInput" class="code-input" type="text" maxlength="6" placeholder="XD6H2Z" autocomplete="off"
+      autocapitalize="characters" />
+    <button id="loginBtn" type="button" class="btn">Continue with Google (Gmail)</button>
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <div id="successModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h2>Login Successful!</h2>
+      <p id="modalMsg">Your Google account is now signed in on your TV / Emulator.</p>
+      <button type="button" class="btn"
+        onclick="document.getElementById('successModal').classList.remove('open')">Done</button>
+    </div>
+  </div>
+
+  <script>
+    const statusBox = document.getElementById("statusBox");
+    const loginBtn = document.getElementById("loginBtn");
+    const codeInput = document.getElementById("pairCodeInput");
+    const timerText = document.getElementById("timerText");
+    const successModal = document.getElementById("successModal");
+    const modalMsg = document.getElementById("modalMsg");
+
+    function setStatus(msg, cls) {
+      statusBox.className = "status " + cls;
+      statusBox.textContent = msg;
+    }
+
+    window.addEventListener("error", (ev) => {
+      setStatus("Page error: " + (ev && ev.message ? ev.message : "Unknown error"), "err");
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("s") || params.get("session");
+    const codeHash = params.get("h") || "";
+    const expiresAt = Number(params.get("e") || "0");
+
+    codeInput.addEventListener("input", () => {
+      codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    });
+
+    function cleanCode() {
+      return (codeInput.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "").trim();
+    }
+
+    function updateTimer() {
+      if (!expiresAt) return;
+      const left = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+      if (left > 0) {
+        timerText.textContent = "Code valid for " + left + "s";
+      } else {
+        timerText.textContent = "Code expired — scan the new QR & code on TV";
+        loginBtn.disabled = true;
+      }
+    }
+
+    if (!sessionId || !codeHash) {
+      loginBtn.disabled = true;
+      setStatus("Invalid or missing TV login QR. Please scan the QR code again from VerseStream.", "err");
+    } else if (expiresAt) {
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyPairCode(enteredCode) {
+      if (expiresAt && Date.now() >= expiresAt) {
+        throw new Error("This QR & Code expired after 1 minute. Please scan the new QR code on your TV.");
+      }
+      const computed = await sha256Hex(sessionId + ":" + enteredCode);
+      if (!computed.startsWith(codeHash)) {
+        throw new Error("Incorrect TV Code. Please check the 6-character code shown on your TV screen.");
+      }
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPiwXv4T-oD6-WOOnmNpJ1HPgJjWIc2io",
+      authDomain: "versestream-1226d.firebaseapp.com",
+      projectId: "versestream-1226d",
+      storageBucket: "versestream-1226d.firebasestorage.app",
+      appId: "1:454160533159:android:e458de33574a2acb543d82"
+    };
+
+    let firebaseReady = false;
+    async function ensureFirebase() {
+      if (firebaseReady) return;
+      if (typeof window.firebase === "undefined") {
+        await loadScript("https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js");
+        await loadScript("https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js");
+      }
+      if (!firebase.apps || firebase.apps.length === 0) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      firebaseReady = true;
+    }
+
+    async function completeSession(result, enteredCode) {
+      const user = result.user;
+      const cred = firebase.auth.GoogleAuthProvider.credentialFromResult(result);
+      const tokenResp = result && result._tokenResponse ? result._tokenResponse : {};
+      const idToken =
+        (cred && cred.idToken) ||
+        tokenResp.oauthIdToken ||
+        (result && result.credential && result.credential.idToken) ||
+        "";
+      const accessToken =
+        (cred && cred.accessToken) ||
+        tokenResp.oauthAccessToken ||
+        (result && result.credential && result.credential.accessToken) ||
+        "";
+      if (!idToken && !accessToken) {
+        throw new Error("Google token was not returned. Please try again.");
+      }
+      setStatus("Sending login to your TV / Emulator...", "info");
+      const resp = await fetch("/api/tv-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          pairCode: enteredCode,
+          idToken,
+          accessToken,
+          email: (user && user.email) || "",
+          displayName: (user && user.displayName) || ""
+        })
+      });
+      if (!resp.ok) {
+        const text = await resp.text();
+        throw new Error("Could not sync session (" + resp.status + "): " + text);
+      }
+      const emailText = (user && user.email) || "Google User";
+      loginBtn.disabled = true;
+      setStatus("✓ Signed in as " + emailText + "! Your TV / Emulator is logging in now.", "ok");
+      modalMsg.textConten= "in as " + emailText + ". Your TV / Emulator is now logged in automatically!";
+      successModal.classList.add("open");
+    }
+
+    (async () => {
+      try {
+        await ensureFirebase();
+        const result = await firebase.auth().getRedirectResult();
+        const savedCode = sessionStorage.getItem("vs_pair_code_" + sessionId);
+        if (result && result.user && sessionId && savedCode) {
+          codeInput.value = savedCode;
+          await completeSession(result, savedCode);
+        }
+      } catch (e) {
+        if (e && e.message && e.code !== "auth/null-user") {
+          setStatus(e.message, "err");
+        }
+      }
+    })();
+
+    async function startGoogleLogin() {
+      if (!sessionId) return;
+      const enteredCode = cleanCode();
+      if (!/^[A-Z0-9]{6}$/.test(enteredCode)) {
+        setStatus("Please enter the exact 6-character TV Code shown on your TV screen (e.g. XD6H2Z).", "err");
+        return;
+      }
+      loginBtn.disabled = true;
+      setStatus("Verifying TV Code...", "info");
+      try {
+        await verifyPairCode(enteredCode);
+        await ensureFirebase();
+      } catch (e) {
+        loginBtn.disabled = false;
+        setStatus((e && e.message) || "Verification failed.", "err");
+        return;
+      }
+
+      sessionStorage.setItem("vs_pair_code_" + sessionId, enteredCode);
+      setStatus("Opening Google Sign-In...", "info");
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      try {
+        const result = await firebase.auth().signInWithPopup(provider);
+        await completeSession(result, enteredCode);
+      } catch (err) {
+        if (err && err.code === "auth/unauthorized-domain") {
+          loginBtn.disabled = false;
+          setStatus(
+            "Domain not authorized in Firebase yet: open Firebase Console -> Authentication -> Settings -> Authorized domains and add 'versestreamapp.com'.",
+            "err"
+          );
+          return;
+        }
+        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user" || err.code === "auth/operation-not-supported-in-this-environment")) {
+          setStatus("Redirecting to Google Sign-In...", "info");
+          await firebase.auth().signInWithRedirect(provider);
+          return;
+        }
+        loginBtn.disabled = false;
+        setStatus((err && err.message) || "Google sign-in failed.", "err");
+      }
+    }
+
+    loginBtn.addEventListener("click", startGoogleLogin);
+  </script>
+</body>
+
+</html>
