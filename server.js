@@ -200,7 +200,7 @@ const CHRISTMAS_CODES = [
 ];
 const CHRISTMAS_STATE_FILE = path.join(ROOT, 'christmas-codes-state.json');
 const HOLD_DURATION_MS = 3 * 60 * 1000;
-const FIRESTORE_CODES_CACHE_MS = 4000;
+const FIRESTORE_CODES_CACHE_MS = 300_000; // 5 min cache to protect Spark 50K/day quota
 let heldCodesMap = {};
 try {
   if (fs.existsSync(CHRISTMAS_STATE_FILE)) {
@@ -273,7 +273,9 @@ async function fetchFirestoreRedeemUsedMap(forceRefresh = false) {
 
 async function getChristmasCodesPayloadAsync(forceRefresh = false) {
   const cfg = loadAdminConfig();
-  const usedMap = await fetchFirestoreRedeemUsedMap(forceRefresh);
+  const usedMap = cfg.redeemPage.mode === 'coming_soon' && !forceRefresh
+    ? firestoreUsedCache.map
+    : await fetchFirestoreRedeemUsedMap(forceRefresh);
   const now = Date.now();
   let stateChanged = false;
   for (const [k, until] of Object.entries(heldCodesMap)) {
@@ -738,7 +740,7 @@ const server = http.createServer((req, res) => {
         try {
           ota = JSON.parse(fs.readFileSync(path.join(ROOT, 'update.json'), 'utf8') || '{}');
         } catch {}
-        const christmas = await getChristmasCodesPayloadAsync(true);
+        const christmas = await getChristmasCodesPayloadAsync(false);
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({
           ok: true,
@@ -1375,7 +1377,7 @@ const server = http.createServer((req, res) => {
             heldCodesMap = {};
           }
           saveClaimedCodes();
-          const christmas = await getChristmasCodesPayloadAsync(true);
+          const christmas = await getChristmasCodesPayloadAsync(false);
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({ ok: true, christmas }));
         })
@@ -1482,7 +1484,7 @@ const server = http.createServer((req, res) => {
           if (!CHRISTMAS_CODES.includes(code)) CHRISTMAS_CODES.unshift(code);
           delete heldCodesMap[code];
           saveClaimedCodes();
-          const christmas = await getChristmasCodesPayloadAsync(true);
+          const christmas = await getChristmasCodesPayloadAsync(false);
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({
             ok: true,
@@ -1515,7 +1517,7 @@ const server = http.createServer((req, res) => {
           if (idx !== -1) CHRISTMAS_CODES.splice(idx, 1);
           delete heldCodesMap[code];
           saveClaimedCodes();
-          const christmas = await getChristmasCodesPayloadAsync(true);
+          const christmas = await getChristmasCodesPayloadAsync(false);
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({
             ok: true,
@@ -1581,7 +1583,7 @@ const server = http.createServer((req, res) => {
             saveClaimedCodes();
           }
 
-          const christmas = await getChristmasCodesPayloadAsync(true);
+          const christmas = await getChristmasCodesPayloadAsync(false);
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(
             JSON.stringify({
@@ -1682,7 +1684,7 @@ const server = http.createServer((req, res) => {
             res.end(JSON.stringify({ ok: false, error: 'Invalid code' }));
             return;
           }
-          const usedMap = await fetchFirestoreRedeemUsedMap(true);
+          const usedMap = await fetchFirestoreRedeemUsedMap(false);
           const now = Date.now();
           if (usedMap[code] === true) {
             const payload = await getChristmasCodesPayloadAsync(false);

@@ -924,7 +924,9 @@
     }
     applyLiveTheme();
     loadCodes();
-    setInterval(loadCodes, 5000);
+    setInterval(() => {
+      if (pageMode === 'live' && !document.hidden) loadCodes();
+    }, 60000);
 
     (function startSnow() {
       const c = document.getElementById('snow');
